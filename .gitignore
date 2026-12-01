@@ -1,0 +1,28 @@
+# 环境变量与密钥（绝对禁止提交）
+.env
+.env.local
+.env.*.local
+
+# 本地运行产出与历史状态
+output/
+data/
+*.log
+
+# 个人参考图、融合素材与已生成的锚点基准图（仅保留 group.json 模板）
+assets/anchor/
+assets/demo_reference/
+assets/fusion_inputs/
+assets/anchor_groups/*/seeds/
+assets/anchor_groups/*/*.jpg
+assets/anchor_groups/*/*.jpeg
+assets/anchor_groups/*/*.png
+assets/anchor_groups/*/anchor_manifest.json
+
+# Python / 系统缓存
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>固定人设小绿书 · AI创作工作台</title>
+  <style>
+    :root {
+      --alabaster: #F7F6F3;
+      --surface-bright: #FFFFFF;
+      --surface-low: #F4F3F0;
+      --surface: #EFEEEB;
+      --surface-high: #E9E8E5;
+      --hairline: #E7E5E0;
+      --obsidian: #141413;
+      --muted: #5E5F5C;
+      --outline: #777775;
+      --emerald: #07C160;
+      --emerald-deep: #006D33;
+      --emerald-ink: #00210B;
+      --champagne: #F3EFE6;
+      --champagne-ink: #5C4D3C;
+      --sage: #E5F5E3;
+      --sage-ink: #135129;
+      --dark-drawer: #1A1A18;
+      --dark-drawer-ink: #E3E2DF;
+      --danger: #BA1A1A;
+      --danger-bg: #FFDAD6;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--alabaster);
+      color: var(--obsidian);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--sage); color: var(--sage-ink); }
+
+    /* Top Translucent Editorial Shell */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 246, 243, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      background: var(--obsidian);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+    }
+
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background: var(--champagne);
+      border: 1px solid var(--hairline);
+      color: var(--champagne-ink);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .dot-emerald {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .nav-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-full);
+      background: var(--surface-low);
+      border: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease-out, color 0.12s ease-out, border-color 0.12s ease-out;
+    }
+
+    .tab-btn:hover { color: var(--obsidian); }
+
+    .tab-btn.active {
+      background: var(--surface-bright);
+      color: var(--obsidian);
+      border-color: var(--hairline);
+      font-weight: 600;
+    }
+
+    /* Main Workspace Container */
+    main {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 430px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .studio-grid, .groups-grid, .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Editorial Cards */
+    .card {
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .card-tight {
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-sage {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--sage);
+      color: var(--sage-ink);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-champagne {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--champagne);
+      color: var(--champagne-ink);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .badge-danger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-running {
+      background: #E0ECFF;
+      color: #1D4ED8;
+    }
+
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    /* Form Controls */
+    label.field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+    }
+
+    textarea, input[type="text"], input[type="password"], input[type="number"], input[type="time"], select {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface-low);
+      color: var(--obsidian);
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      background: var(--surface-bright);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(7, 193, 96, 0.12);
+    }
+
+    /* 4-Thumbnail Strip & Summary */
+    .mini-anchor-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .mini-anchor-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-low);
+    }
+
+    .mini-anchor-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .mini-anchor-label {
+      padding: 4px 5px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--surface-bright);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .summary-box {
+      background: var(--surface-low);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--obsidian);
+      background: none;
+      border: none;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .summary-cell {
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      font-size: 11.5px;
+    }
+
+    .summary-cell .k { color: var(--outline); font-size: 11px; margin-bottom: 2px; }
+    .summary-cell .v { color: var(--obsidian); font-weight: 500; line-height: 1.4; }
+
+    /* Segmented Control */
+    .seg-track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface-low);
+      border: 1px solid var(--hairline);
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.12s;
+    }
+
+    .seg-btn.active {
+      background: var(--surface-bright);
+      color: var(--obsidian);
+      border-color: var(--hairline);
+      font-weight: 600;
+    }
+
+    /* Outfit Preset Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--hairline);
+      background: var(--champagne);
+      color: var(--champagne-ink);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: border-color 0.12s, background 0.12s;
+    }
+
+    .chip:hover {
+      background: var(--sage);
+      color: var(--sage-ink);
+      border-color: #B7E4C0;
+    }
+
+    .param-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    /* iOS Emerald Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--surface-low);
+      font-size: 13px;
+      color: var(--obsidian);
+    }
+
+    .switch-row:last-child { border-bottom: none; }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #D6D5D0;
+      border-radius: var(--radius-full);
+      transition: background 0.16s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 2px;
+      bottom: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      transition: transform 0.16s ease;
+    }
+
+    .switch input:checked + .slider { background: var(--emerald); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 9px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.12s, background 0.12s, border-color 0.12s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--emerald); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--emerald-deep); }
+    .btn-primary:disabled { background: #B8B7B2; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--surface-low);
+      color: var(--obsidian);
+      border-color: var(--hairline);
+    }
+    .btn-secondary:hover { background: var(--surface); }
+
+    .btn-obsidian { background: var(--obsidian); color: #FFFFFF; }
+    .btn-obsidian:hover { opacity: 0.88; }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #F4B4AF;
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: var(--radius-sm); }
+    .btn-full { width: 100%; margin-top: 14px; padding: 12px 16px; font-size: 14.5px; }
+
+    /* Right Output Canvas */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .log-drawer {
+      margin-top: 12px;
+      background: var(--dark-drawer);
+      color: var(--dark-drawer-ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      height: 175px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .path-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .path-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--obsidian);
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .post-caption {
+      margin: 10px 0 0;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-low);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+
+    /* 4-Column 3:4 Fashion Lookbook Gallery */
+    .gallery-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 1200px) { .gallery-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .gallery-4 { grid-template-columns: 1fr; } }
+
+    .look-card {
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-bright);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s;
+    }
+
+    .look-card:hover { border-color: #C7C4BC; }
+
+    .look-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--surface-low);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .look-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .look-card:hover .look-media img { transform: scale(1.03); }
+
+    .qa-float {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      right: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .qa-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: var(--radius-full);
+      background: rgba(26, 26, 24, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #F2F1EE;
+      font-size: 11px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .look-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .look-footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* History Waterfall Toolbar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Left Group Cards (Stitch Anchors Tab) */
+    .group-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .group-card-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      background: var(--surface-low);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .group-card-btn:hover { background: var(--surface); }
+
+    .group-card-btn.active {
+      background: var(--surface-bright);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(7, 193, 96, 0.28);
+    }
+
+    .group-thumb {
+      width: 54px;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .group-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .modal-panel {
+      display: none;
+      background: var(--surface-bright);
+      border: 1px solid var(--emerald);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .modal-panel.open { display: block; }
+
+    /* Lightbox & Toast */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 20, 19, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 90vh;
+      border-radius: var(--radius-md);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 120;
+      background: var(--obsidian);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <span class="brand-mark">X</span>
+        <h1 class="brand-title">固定人设小绿书 · AI创作工作台</h1>
+        <span class="active-pill" id="headerGroupBadge">
+          <span class="dot-emerald"></span>
+          <span id="headerGroupBadgeText">加载中...</span>
+        </span>
+      </div>
+
+      <nav aria-label="工作台主导航">
+        <div role="tablist" class="nav-track">
+          <button type="button" class="tab-btn active" onclick="switchTab('studio', this)">提示词出图</button>
+          <button type="button" class="tab-btn" onclick="switchTab('history', this); loadHistory();">历史作品库</button>
+          <button type="button" class="tab-btn" onclick="switchTab('groups', this); loadGroups();">多锚点组管理</button>
+          <button type="button" class="tab-btn" onclick="switchTab('settings', this); loadScheduler(); loadConfig();">定时与配置</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== Tab 1: 提示词出图 ==================== -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <!-- Left Control Panel -->
+        <aside class="card">
+          <div class="card-header">
+            <h2 class="card-title">人设锚点组</h2>
+            <span class="badge-sage" id="studioAnchorReadyPill">4 视角基准已就绪</span>
+          </div>
+
+          <select id="studioGroupSelect" onchange="onStudioGroupChange()"></select>
+          <div class="mini-anchor-strip" id="studioMiniAnchors"></div>
+
+          <div class="summary-box">
+            <button type="button" class="summary-toggle" onclick="toggleSummary()">
+              <span>人设与身材体态摘要</span>
+              <span class="muted" id="summaryArrow">收起 ▲</span>
+            </button>
+            <div class="summary-grid" id="studioSummaryGrid">
+              <div class="summary-cell"><div class="k">身高 / 身材比例</div><div class="v" id="sumBody">-</div></div>
+              <div class="summary-cell"><div class="k">脸部五官特征</div><div class="v" id="sumFace">-</div></div>
+            </div>
+          </div>
+
+          <label class="field-label">创作模式</label>
+          <div class="seg-track">
+            <button type="button" class="seg-btn active" id="modeDaily" onclick="setMode('daily')">AI 套图策划模式</button>
+            <button type="button" class="seg-btn" id="modeRaw" onclick="setMode('raw')">原提示词直出模式</button>
+          </div>
+
+          <label class="field-label" for="promptInput" id="promptLabel">场景与穿搭灵感（留空则自动挑选不撞衫）</label>
+          <textarea id="promptInput" rows="4" placeholder="例如：深咖色双排扣收腰西装短裙 + 透肉黑丝 + 尖头高跟鞋，站在现代公寓穿衣镜前"></textarea>
+
+          <div class="chips" id="outfitChips"></div>
+
+          <div class="param-grid-3">
+            <div>
+              <label class="field-label" for="imageCount">生成张数</label>
+              <input type="number" id="imageCount" min="1" max="8" value="4" />
+            </div>
+            <div>
+              <label class="field-label" for="qaMinScore">质检最低分</label>
+              <input type="number" id="qaMinScore" min="1" max="10" value="7" />
+            </div>
+            <div>
+              <label class="field-label" for="maxRetry">最多重抽</label>
+              <input type="number" id="maxRetry" min="0" max="3" value="2" />
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="switch-row">
+              <span>多模态视觉质检（锁脸 / 身材 / 真实感）</span>
+              <label class="switch"><input type="checkbox" id="enableQa" checked /><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+              <span>轻微手机颗粒感 &amp; 去 AI 元数据</span>
+              <label class="switch"><input type="checkbox" id="addGrain" checked /><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+              <span>生成后自动存公众号草稿箱</span>
+              <label class="switch"><input type="checkbox" id="publishWechat" checked /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="runBtn" onclick="startGenerate()">✨ 立即开始生成</button>
+        </aside>
+
+        <!-- Right Output Canvas -->
+        <div>
+          <div class="card-tight">
+            <div class="status-strip">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="badge-sage" id="taskStatusPill">空闲等待中</span>
+                <span class="muted" id="taskMetaText">选择锚点组与穿搭灵感，一键生成小绿书组图</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLogDrawer()" id="logToggleBtn">收起执行日志</button>
+            </div>
+            <div class="log-drawer" id="logBox">等待任务启动...</div>
+          </div>
+
+          <div id="resultSection" style="display:none;">
+            <div class="path-strip">
+              <div style="min-width:0;flex:1;">
+                <div class="muted" style="font-size:11px;">本地保存路径</div>
+                <div class="path-value" id="resultPath">-</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyText(currentResult?.output_dir, '已复制保存路径')">📋 复制路径</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder(currentResult?.output_dir)">📂 打开文件夹</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" style="margin-bottom:8px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="badge-champagne" id="resultGroupTag">小绿书图文全案</span>
+                  <span class="muted mono" id="resultCountTag"></span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="copyCaption()">📋 复制标题文案</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="publishCurrentRun()">📤 存公众号草稿</button>
+                </div>
+              </div>
+              <h2 id="resultTitle" style="margin:4px 0 6px;font-size:20px;font-weight:700;">-</h2>
+              <div class="post-caption" id="resultCaption"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">精选成片画廊 (3:4)</h3>
+                <span class="muted">点击任意人像查看大图与质检详情</span>
+              </div>
+              <div class="gallery-4" id="resultGallery"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 2: 历史作品库 ==================== -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="filter-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 class="card-title" style="font-size:20px;">历史作品库</h2>
+            <span class="badge-champagne mono" id="historyStatsBadge">0 批次</span>
+          </div>
+          <div class="filter-controls">
+            <input type="text" id="historySearchInput" placeholder="搜索标题、穿搭或日期..." oninput="renderHistoryGrid()" style="width:240px;" />
+            <select id="historyGroupFilter" onchange="renderHistoryGrid()" style="width:220px;">
+              <option value="">全部锚点人设</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder(outputRootPath)">📂 打开输出总目录</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadHistory()">刷新</button>
+          </div>
+        </div>
+
+        <!-- Selected Batch Detail Drawer -->
+        <div class="modal-panel" id="historyDetailPanel">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="histDetailTitle">-</h3>
+              <div class="muted mono" id="histDetailPath" style="margin-top:4px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyText(selectedHistory?.output_dir, '已复制保存路径')">复制路径</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder(selectedHistory?.output_dir)">📂 打开文件夹</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyHistCaption()">📋 复制文案</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="publishSelectedHistory()">📤 存公众号草稿</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeHistoryDetail()">收起</button>
+            </div>
+          </div>
+          <div class="post-caption" id="histDetailCaption"></div>
+          <div class="gallery-4" id="histDetailGallery"></div>
+        </div>
+
+        <!-- 4-Column Editorial Lookbook Grid -->
+        <div class="gallery-4" id="historyWaterfallGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 3: 多锚点组管理 ==================== -->
+    <section id="tab-groups" class="tab-panel">
+      <div class="groups-grid">
+        <!-- Left Column: Anchor Group List -->
+        <aside class="card">
+          <div class="card-header">
+            <h2 class="card-title">人设锚点组</h2>
+            <button type="button" class="btn btn-primary btn-sm" onclick="toggleCreateGroupModal()">+ 新建锚点组</button>
+          </div>
+          <div class="group-list-stack" id="groupListStack">加载中...</div>
+        </aside>
+
+        <!-- Right Column: Matrix & Fine-Grained Config -->
+        <div>
+          <!-- Create Group Inline Panel -->
+          <div class="modal-panel" id="createGroupBox">
+            <div class="card-header">
+              <h3 class="card-title">+ 创建新的锚点图组</h3>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCreateGroupModal(false)">取消</button>
+            </div>
+            <div class="row-2">
+              <div><label class="field-label">组 ID（英文/数字/下划线）</label><input type="text" id="newGroupId" placeholder="例如：cool_yujie_02" /></div>
+              <div><label class="field-label">显示名称</label><input type="text" id="newDisplayName" placeholder="例如：港风御姐 · 172cm长腿" /></div>
+            </div>
+            <div class="row-2">
+              <div><label class="field-label">博主昵称</label><input type="text" id="newPersonaName" value="林初" /></div>
+              <div><label class="field-label">常驻城市</label><input type="text" id="newPersonaCity" value="上海" /></div>
+            </div>
+            <div style="margin-top:12px;"><label class="field-label">气质定位</label><input type="text" id="newVibe" placeholder="例如：清冷御姐、不戴眼镜、高挑长腿穿搭博主" /></div>
+            <div style="margin-top:12px;"><label class="field-label">脸部固定描述 (face_anchor)</label><textarea id="newFaceAnchor" rows="2" placeholder="描述脸型、眼型、鼻型、唇色、发型、是否戴眼镜等"></textarea></div>
+            <div style="margin-top:12px;"><label class="field-label">身材比例描述 (body_anchor)</label><textarea id="newBodyAnchor" rows="2" placeholder="例如：身高175cm、体重50kg（100斤），直角肩、细腰、修长笔直大长腿"></textarea></div>
+            <div style="margin-top:12px;"><label class="field-label">场景与摄影质感</label><textarea id="newSceneAnchor" rows="2" placeholder="例如：现代公寓穿衣镜或都市街头实景，iPhone原相机直出质感"></textarea></div>
+            <div style="margin-top:12px;"><label class="field-label">默认穿搭池（每行一套）</label><textarea id="newOutfitPool" rows="3" placeholder="深咖色双排扣西装短裙 + 透肉黑丝 + 尖头高跟鞋"></textarea></div>
+            <div class="switch-row" style="margin-top:10px;">
+              <span>创建后立即自动生成该组 4 张基准锚点图</span>
+              <label class="switch"><input type="checkbox" id="newAutoGenerate" checked /><span class="slider"></span></label>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button type="button" class="btn btn-primary" onclick="submitCreateGroup()">确认创建</button>
+              <button type="button" class="btn btn-secondary" onclick="toggleCreateGroupModal(false)">取消</button>
+            </div>
+          </div>
+
+          <!-- 4-Slot Reference Anchor Matrix -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <h2 class="card-title" id="editingGroupTitle">-</h2>
+                  <span class="badge-sage" id="editingGroupStatusBadge">-</span>
+                </div>
+                <p class="muted" id="editingGroupDesc" style="margin:4px 0 2px;"></p>
+                <div class="muted mono" id="editingGroupDir"></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="activateEditingGroup()">设为默认出图锚点</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder(editingGroup?.group_dir)">📂 打开文件夹</button>
+                <button type="button" class="btn btn-obsidian btn-sm" id="rebuildAnchorsBtn" onclick="rebuildEditingGroup()">🔄 重新生成 4 张基准</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteEditingGroup()">删除组</button>
+              </div>
+            </div>
+
+            <div class="gallery-4" id="anchorGrid"></div>
+          </section>
+
+          <!-- Fine-Grained Persona & Outfit Configuration -->
+          <div class="settings-grid">
+            <section class="card">
+              <h3 class="card-title" style="margin-bottom:14px;">人设档案与脸部特征</h3>
+              <div class="row-2" style="margin-top:0;">
+                <div><label class="field-label">组显示名称</label><input type="text" id="gDisplayName" /></div>
+                <div><label class="field-label">组简介说明</label><input type="text" id="gDescription" /></div>
+              </div>
+              <div class="row-2">
+                <div><label class="field-label">博主昵称</label><input type="text" id="pName" /></div>
+                <div><label class="field-label">常驻城市</label><input type="text" id="pCity" /></div>
+              </div>
+              <div style="margin-top:12px;"><label class="field-label">人设气质定位</label><input type="text" id="pVibe" /></div>
+              <div style="margin-top:12px;"><label class="field-label">文案风格要求</label><input type="text" id="pCaptionStyle" /></div>
+              <div style="margin-top:12px;"><label class="field-label">脸部特征锚点 (face_anchor)</label><textarea id="pFaceAnchor" rows="4"></textarea></div>
+            </section>
+
+            <section class="card">
+              <h3 class="card-title" style="margin-bottom:14px;">身材比例、场景与穿搭池</h3>
+              <div><label class="field-label">身材比例锚点 (body_anchor)</label><textarea id="pBodyAnchor" rows="3"></textarea></div>
+              <div style="margin-top:12px;"><label class="field-label">场景锚点 (scene_anchor)</label><textarea id="pSceneAnchor" rows="2"></textarea></div>
+              <div style="margin-top:12px;"><label class="field-label">摄影质感要求 (photography_style)</label><textarea id="pPhotoStyle" rows="2"></textarea></div>
+              <div style="margin-top:12px;"><label class="field-label">该组穿搭池（每行一套穿搭）</label><textarea id="pOutfitPool" rows="5"></textarea></div>
+            </section>
+          </div>
+
+          <div class="card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <span class="muted">修改 4 张锚点固定提示词或人设身材描述后，点击右侧保存生效</span>
+            <button type="button" class="btn btn-primary" onclick="saveEditingGroup()">💾 保存该组所有修改</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 4: 定时与配置 ==================== -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">每日定时自动生成</h2>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveScheduler()">💾 保存定时设置</button>
+          </div>
+          <div class="switch-row">
+            <span>启用后台定时自动执行（需保持本服务开启）</span>
+            <label class="switch"><input type="checkbox" id="schedEnabled" /><span class="slider"></span></label>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="field-label">定时任务使用的锚点组</label>
+            <select id="schedGroupSelect"></select>
+          </div>
+          <div class="row-2">
+            <div><label class="field-label">每天执行时间</label><input type="time" id="schedTime" value="09:30" /></div>
+            <div><label class="field-label">每次生成张数</label><input type="number" id="schedCount" min="1" max="8" value="4" /></div>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="field-label">固定主题词（可选，留空则每天不撞衫轮换）</label>
+            <input type="text" id="schedTheme" placeholder="留空自动不撞衫策划" />
+          </div>
+          <div class="switch-row" style="margin-top:8px;">
+            <span>自动视觉质检</span>
+            <label class="switch"><input type="checkbox" id="schedQa" checked /><span class="slider"></span></label>
+          </div>
+          <div class="switch-row">
+            <span>自动存公众号草稿</span>
+            <label class="switch"><input type="checkbox" id="schedWechat" checked /><span class="slider"></span></label>
+          </div>
+          <p class="muted mono" id="schedLastRun" style="margin:12px 0 0;"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">火山方舟与公众号配置 (.env)</h2>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveConfig()">💾 保存配置</button>
+          </div>
+          <div id="configStatusBadges" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+
+          <label class="field-label">火山方舟 API Key（留空表示保持当前已配置密钥不变）</label>
+          <input type="password" id="cfgApiKey" placeholder="如需更换请输入新的 ARK_API_KEY" />
+
+          <div class="row-2">
+            <div><label class="field-label">生图模型 ID</label><input type="text" id="cfgImageModel" /></div>
+            <div><label class="field-label">文案/质检模型 ID</label><input type="text" id="cfgLlmModel" /></div>
+          </div>
+          <div class="row-2">
+            <div><label class="field-label">微信公众号 AppID（选填）</label><input type="text" id="cfgWechatId" /></div>
+            <div><label class="field-label">微信公众号 AppSecret（留空则不改）</label><input type="password" id="cfgWechatSecret" placeholder="已认证号填写" /></div>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="field-label">飞书群机器人 Webhook（选填）</label>
+            <input type="text" id="cfgFeishu" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..." />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="预览大图" />
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let currentMode = "daily";
+    let currentTaskId = null;
+    let pollTimer = null;
+    let currentResult = null;
+    let historyRuns = [];
+    let outputRootPath = "";
+    let selectedHistory = null;
+    let allGroups = [];
+    let activeGroupId = "";
+    let editingGroupId = "";
+    let editingGroup = null;
+    let summaryOpen = true;
+    let logOpen = true;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function toggleSummary() {
+      summaryOpen = !summaryOpen;
+      document.getElementById("studioSummaryGrid").style.display = summaryOpen ? "grid" : "none";
+      document.getElementById("summaryArrow").textContent = summaryOpen ? "收起 ▲" : "展开 ▼";
+    }
+
+    function toggleLogDrawer() {
+      logOpen = !logOpen;
+      document.getElementById("logBox").style.display = logOpen ? "block" : "none";
+      document.getElementById("logToggleBtn").textContent = logOpen ? "收起执行日志" : "展开执行日志";
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("modeDaily").classList.toggle("active", mode === "daily");
+      document.getElementById("modeRaw").classList.toggle("active", mode === "raw");
+      const label = document.getElementById("promptLabel");
+      const input = document.getElementById("promptInput");
+      if (mode === "raw") {
+        label.textContent = "完整直出提示词（必填，将直接锁死所选锚点组原样生成）";
+        input.placeholder = "例如：深咖色双排扣收腰西装短裙 + 透肉黑丝 + 黑色尖头细高跟，站在公寓穿衣镜前，清冷御姐气场";
+      } else {
+        label.textContent = "场景与穿搭灵感（留空则自动从该组穿搭池挑选且不撞衫）";
+        input.placeholder = "例如：深咖色双排扣收腰西装短裙 + 透肉黑丝 + 尖头高跟鞋，站在现代公寓穿衣镜前";
+      }
+    }
+
+    function openLightbox(url) {
+      if (!url) return;
+      document.getElementById("lightboxImg").src = url;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    async function api(url, opts = {}) {
+      const resp = await fetch(url, opts);
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.detail || "请求失败 (" + resp.status + ")");
+      return data;
+    }
+
+    async function openFolder(path) {
+      if (!path) return;
+      try {
+        await api("/api/open-folder", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path }),
+        });
+        showToast("已在资源管理器中打开文件夹");
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function copyText(text, toastMsg = "已复制") {
+      if (!text) return;
+      await navigator.clipboard.writeText(text);
+      showToast(toastMsg);
+    }
+
+    async function copyCaption() {
+      if (!currentResult) return;
+      await copyText(`${currentResult.title}\n\n${currentResult.caption}`, "已复制标题与文案");
+    }
+
+    async function copyHistCaption() {
+      if (!selectedHistory) return;
+      await copyText(`${selectedHistory.title}\n\n${selectedHistory.caption}`, "已复制历史文案");
+    }
+
+    async function loadGroups() {
+      const data = await api("/api/anchor-groups");
+      allGroups = data.groups || [];
+      activeGroupId = data.active_group || (allGroups[0]?.group_id || "");
+      if (!editingGroupId || !allGroups.some(g => g.group_id === editingGroupId)) {
+        editingGroupId = activeGroupId;
+      }
+
+      const activeGrp = allGroups.find(g => g.group_id === activeGroupId);
+      document.getElementById("headerGroupBadgeText").textContent = activeGrp
+        ? ("默认组：" + activeGrp.display_name)
+        : "未配置锚点组";
+
+      const studioSel = document.getElementById("studioGroupSelect");
+      const prevStudioVal = studioSel.value;
+      studioSel.innerHTML = allGroups.map(g =>
+        `<option value="${escapeHtml(g.group_id)}">${escapeHtml(g.display_name)}${g.is_active ? "（默认）" : ""}</option>`
+      ).join("");
+      studioSel.value = allGroups.some(g => g.group_id === prevStudioVal) ? prevStudioVal : activeGroupId;
+      onStudioGroupChange();
+
+      const schedSel = document.getElementById("schedGroupSelect");
+      schedSel.innerHTML = `<option value="">跟随当前默认锚点组</option>` + allGroups.map(g =>
+        `<option value="${escapeHtml(g.group_id)}">${escapeHtml(g.display_name)}</option>`
+      ).join("");
+
+      const histFilter = document.getElementById("historyGroupFilter");
+      const prevHistVal = histFilter.value;
+      histFilter.innerHTML = `<option value="">全部锚点人设</option>` + allGroups.map(g =>
+        `<option value="${escapeHtml(g.display_name)}">${escapeHtml(g.display_name)}</option>`
+      ).join("");
+      histFilter.value = prevHistVal;
+
+      renderGroupListStack();
+      selectEditingGroup(editingGroupId);
+    }
+
+    function onStudioGroupChange() {
+      const gid = document.getElementById("studioGroupSelect").value;
+      const g = allGroups.find(item => item.group_id === gid);
+      if (!g) return;
+
+      const readyCount = (g.anchors || []).filter(a => a.exists).length;
+      const pill = document.getElementById("studioAnchorReadyPill");
+      pill.textContent = `${readyCount} 视角基准${readyCount === 4 ? "已就绪" : "待补全"}`;
+      pill.className = readyCount === 4 ? "badge-sage" : "badge-champagne";
+
+      document.getElementById("studioMiniAnchors").innerHTML = (g.anchors || []).map(a => `
+        <div class="mini-anchor-card">
+          ${a.exists
+            ? `<img src="${escapeHtml(a.url)}" alt="${escapeHtml(a.label)}" onclick="openLightbox(this.getAttribute('src'))" />`
+            : `<div style="aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;color:#777775;font-size:11px;">未生成</div>`}
+          <div class="mini-anchor-label">${escapeHtml(a.label)}</div>
+        </div>
+      `).join("");
+
+      const ia = g.persona?.identity_anchors || {};
+      document.getElementById("sumBody").textContent = ia.body_anchor || "-";
+      document.getElementById("sumFace").textContent = ia.face_anchor || "-";
+
+      const chipsEl = document.getElementById("outfitChips");
+      chipsEl.innerHTML = "";
+      (g.persona?.outfit_pool || []).forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.title = item;
+        btn.textContent = item;
+        btn.addEventListener("click", () => {
+          document.getElementById("promptInput").value = item;
+          showToast("已填入穿搭灵感");
+        });
+        chipsEl.appendChild(btn);
+      });
+    }
+
+    function renderGroupListStack() {
+      const stack = document.getElementById("groupListStack");
+      stack.innerHTML = allGroups.map(g => {
+        const thumb = (g.anchors || []).find(a => a.exists)?.url || "";
+        const badge = g.is_active
+          ? `<span class="badge-sage">当前激活</span>`
+          : `<span class="badge-champagne">已校准</span>`;
+        const readyCnt = (g.anchors || []).filter(a => a.exists).length;
+        return `
+          <button type="button" class="group-card-btn ${g.group_id === editingGroupId ? "active" : ""}" onclick="selectEditingGroup('${escapeHtml(g.group_id)}')">
+            <div class="group-thumb">
+              ${thumb ? `<img src="${escapeHtml(thumb)}" alt="" />` : ""}
+            </div>
+            <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span style="font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(g.display_name)}</span>
+                ${badge}
+              </div>
+              <span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(g.persona?.name || g.group_id)} · ${readyCnt} 视角</span>
+              <span class="muted mono" style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(g.group_id)}</span>
+            </div>
+          </button>`;
+      }).join("");
+    }
+
+    function selectEditingGroup(gid) {
+      const g = allGroups.find(item => item.group_id === gid);
+      if (!g) return;
+      editingGroupId = gid;
+      editingGroup = g;
+      renderGroupListStack();
+
+      document.getElementById("editingGroupTitle").textContent = g.display_name;
+      const stBadge = document.getElementById("editingGroupStatusBadge");
+      stBadge.textContent = g.is_active ? "当前默认出图组" : "备用锚点组";
+      stBadge.className = g.is_active ? "badge-sage" : "badge-champagne";
+
+      document.getElementById("editingGroupDesc").textContent = g.description || "";
+      document.getElementById("editingGroupDir").textContent = g.group_dir;
+
+      document.getElementById("anchorGrid").innerHTML = (g.anchors || []).map(a => `
+        <article class="look-card">
+          <div class="look-media" onclick="openLightbox('${escapeHtml(a.url)}')">
+            ${a.exists
+              ? `<img src="${escapeHtml(a.url)}" alt="${escapeHtml(a.label)}" />`
+              : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#777775;font-size:12px;">未生成，点击上方重新生成</div>`}
+            <div class="qa-float">
+              <span class="qa-pill-dark">${escapeHtml(a.label)}</span>
+            </div>
+          </div>
+          <div class="look-footer" style="gap:8px;">
+            <div class="look-footer-top">
+              <span class="mono" style="font-size:11.5px;color:#5E5F5C;">${escapeHtml(a.name)}</span>
+              <label class="btn btn-secondary btn-sm" style="margin:0;cursor:pointer;">
+                替换该图
+                <input type="file" accept="image/*" style="display:none;" onchange="uploadGroupAnchor('${escapeHtml(g.group_id)}', '${escapeHtml(a.name)}', this.files[0])" />
+              </label>
+            </div>
+            <textarea class="anchor-prompt-input" data-name="${escapeHtml(a.name)}" rows="4" style="font-size:12px;padding:8px;">${escapeHtml(a.prompt || "")}</textarea>
+          </div>
+        </article>
+      `).join("");
+
+      const p = g.persona || {};
+      const ia = p.identity_anchors || {};
+      document.getElementById("gDisplayName").value = g.display_name || "";
+      document.getElementById("gDescription").value = g.description || "";
+      document.getElementById("pName").value = p.name || "";
+      document.getElementById("pCity").value = p.city || "";
+      document.getElementById("pVibe").value = p.vibe || "";
+      document.getElementById("pCaptionStyle").value = p.caption_style || "";
+      document.getElementById("pFaceAnchor").value = ia.face_anchor || "";
+      document.getElementById("pBodyAnchor").value = ia.body_anchor || "";
+      document.getElementById("pSceneAnchor").value = ia.scene_anchor || "";
+      document.getElementById("pPhotoStyle").value = ia.photography_style || "";
+      document.getElementById("pOutfitPool").value = (p.outfit_pool || []).join("\n");
+    }
+
+    function toggleCreateGroupModal(forceState) {
+      const box = document.getElementById("createGroupBox");
+      if (forceState === false) box.classList.remove("open");
+      else box.classList.toggle("open");
+    }
+
+    async function submitCreateGroup() {
+      const payload = {
+        group_id: document.getElementById("newGroupId").value.trim(),
+        display_name: document.getElementById("newDisplayName").value.trim(),
+        name: document.getElementById("newPersonaName").value.trim(),
+        city: document.getElementById("newPersonaCity").value.trim(),
+        vibe: document.getElementById("newVibe").value.trim(),
+        face_anchor: document.getElementById("newFaceAnchor").value.trim(),
+        body_anchor: document.getElementById("newBodyAnchor").value.trim(),
+        scene_anchor: document.getElementById("newSceneAnchor").value.trim(),
+        outfit_pool: document.getElementById("newOutfitPool").value.split("\n").map(s => s.trim()).filter(Boolean),
+        auto_generate: document.getElementById("newAutoGenerate").checked,
+        set_active: true,
+      };
+      if (!payload.group_id || !payload.display_name || !payload.face_anchor || !payload.body_anchor) {
+        alert("请完整填写组 ID、显示名称、脸部描述和身材描述！");
+        return;
+      }
+      try {
+        const res = await api("/api/anchor-groups", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        toggleCreateGroupModal(false);
+        editingGroupId = res.group.group_id;
+        await loadGroups();
+        if (res.task_id) {
+          switchTab("studio", document.querySelector(".tab-btn"));
+          startPollingTask(res.task_id);
+          showToast("新锚点组已创建，正在自动生成 4 张基准图...");
+        } else {
+          showToast("新锚点组已创建！");
+        }
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function saveEditingGroup() {
+      if (!editingGroup) return;
+      const anchorPrompts = { ...(editingGroup.anchor_prompts || {}) };
+      document.querySelectorAll(".anchor-prompt-input").forEach(el => {
+        anchorPrompts[el.dataset.name] = el.value.trim();
+      });
+
+      const updatedPersona = {
+        ...(editingGroup.persona || {}),
+        name: document.getElementById("pName").value.trim(),
+        city: document.getElementById("pCity").value.trim(),
+        vibe: document.getElementById("pVibe").value.trim(),
+        caption_style: document.getElementById("pCaptionStyle").value.trim(),
+        identity_anchors: {
+          ...((editingGroup.persona || {}).identity_anchors || {}),
+          face_anchor: document.getElementById("pFaceAnchor").value.trim(),
+          body_anchor: document.getElementById("pBodyAnchor").value.trim(),
+          scene_anchor: document.getElementById("pSceneAnchor").value.trim(),
+          photography_style: document.getElementById("pPhotoStyle").value.trim(),
+        },
+        outfit_pool: document.getElementById("pOutfitPool").value.split("\n").map(s => s.trim()).filter(Boolean),
+      };
+
+      try {
+        await api(`/api/anchor-groups/${editingGroup.group_id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            display_name: document.getElementById("gDisplayName").value.trim(),
+            description: document.getElementById("gDescription").value.trim(),
+            persona: updatedPersona,
+            anchor_prompts: anchorPrompts,
+          }),
+        });
+        showToast("已保存该锚点组的人设与固定提示词");
+        await loadGroups();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function activateEditingGroup() {
+      if (!editingGroup) return;
+      await api(`/api/anchor-groups/${editingGroup.group_id}/activate`, { method: "POST" });
+      showToast("已设为默认锚点组：" + editingGroup.display_name);
+      await loadGroups();
+    }
+
+    async function deleteEditingGroup() {
+      if (!editingGroup) return;
+      if (!confirm(`确定删除锚点组「${editingGroup.display_name}」吗？该组文件夹将被移除。`)) return;
+      try {
+        await api(`/api/anchor-groups/${editingGroup.group_id}`, { method: "DELETE" });
+        editingGroupId = "";
+        showToast("已删除锚点组");
+        await loadGroups();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function uploadGroupAnchor(groupId, filename, file) {
+      if (!file) return;
+      const fd = new FormData();
+      fd.append("file", file);
+      try {
+        await api(`/api/anchor-groups/${groupId}/upload/${filename}`, { method: "POST", body: fd });
+        showToast("已替换基准图：" + filename);
+        await loadGroups();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function rebuildEditingGroup() {
+      if (!editingGroup) return;
+      if (!confirm(`确认按当前保存的固定提示词，重新生成「${editingGroup.display_name}」的 4 张基础锚点图吗？`)) return;
+      try {
+        await saveEditingGroup();
+        document.getElementById("rebuildAnchorsBtn").disabled = true;
+        const res = await api(`/api/anchor-groups/${editingGroup.group_id}/rebuild`, { method: "POST" });
+        switchTab("studio", document.querySelector(".tab-btn"));
+        startPollingTask(res.task_id);
+      } catch (e) {
+        document.getElementById("rebuildAnchorsBtn").disabled = false;
+        alert(e.message);
+      }
+    }
+
+    async function startGenerate() {
+      const btn = document.getElementById("runBtn");
+      const payload = {
+        anchor_group: document.getElementById("studioGroupSelect").value,
+        mode: currentMode,
+        prompt: document.getElementById("promptInput").value,
+        image_count: Number(document.getElementById("imageCount").value || 4),
+        qa_min_score: Number(document.getElementById("qaMinScore").value || 7),
+        max_retry: Number(document.getElementById("maxRetry").value || 2),
+        enable_qa: document.getElementById("enableQa").checked,
+        add_grain: document.getElementById("addGrain").checked,
+        publish_wechat: document.getElementById("publishWechat").checked,
+      };
+      try {
+        btn.disabled = true;
+        if (!logOpen) toggleLogDrawer();
+        const res = await api("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        currentTaskId = res.task_id;
+        startPollingTask(currentTaskId);
+      } catch (e) {
+        btn.disabled = false;
+        alert(e.message);
+      }
+    }
+
+    function renderResult(res) {
+      if (!res) return;
+      currentResult = res;
+      document.getElementById("resultSection").style.display = "block";
+      document.getElementById("resultTitle").textContent = res.title || "本次生成结果";
+      document.getElementById("resultGroupTag").textContent = res.anchor_group_name || "小绿书图文全案";
+      document.getElementById("resultCountTag").textContent = `${(res.images || []).length} 张成片 · 3:4 竖版`;
+      document.getElementById("resultPath").textContent = res.output_dir || "-";
+      document.getElementById("resultCaption").textContent =
+        `${res.caption || ""}\n\n锁定穿搭：${res.outfit || ""}` +
+        (res.draft_id ? `\n\n✅ 已自动存公众号草稿箱 (media_id: ${res.draft_id})` : "");
+
+      const qaByFile = {};
+      (res.qa_reports || []).forEach(item => { qaByFile[item.file] = item; });
+
+      document.getElementById("resultGallery").innerHTML = (res.images || []).map((img, i) => {
+        const qaEntry = qaByFile[img.name] || {};
+        const qa = qaEntry.qa || {};
+        const qaBadge = qa.score
+          ? `总分 ${qa.score}/10 · 脸 ${qa.identity_score ?? "-"} · 真 ${qa.realism_score ?? "-"}`
+          : "已生成";
+        return `
+          <article class="look-card">
+            <div class="look-media" onclick="openLightbox('${escapeHtml(img.url)}')">
+              <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.name)}" />
+              <div class="qa-float">
+                <span class="qa-pill-dark">${escapeHtml(qaBadge)}</span>
+              </div>
+            </div>
+            <div class="look-footer">
+              <div class="look-footer-top">
+                <span>Look ${String(i + 1).padStart(2, "0")}</span>
+                <span class="muted mono" style="font-size:11px;">${escapeHtml(img.name)}</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;">${escapeHtml(qaEntry.role || qa.summary || "")}</div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function startPollingTask(taskId) {
+      if (pollTimer) clearInterval(pollTimer);
+      const poll = async () => {
+        try {
+          const data = await api("/api/tasks/" + taskId);
+          const task = data.task;
+          if (!task) return;
+          const pill = document.getElementById("taskStatusPill");
+          const meta = document.getElementById("taskMetaText");
+          if (task.status === "running") {
+            pill.className = "badge-sage badge-running";
+            pill.textContent = "正在生成中...";
+            meta.textContent = "开始时间：" + (task.started_at || "");
+          } else if (task.status === "succeeded") {
+            pill.className = "badge-sage";
+            pill.textContent = "出图完成";
+            meta.textContent = "完成时间：" + (task.finished_at || "");
+          } else {
+            pill.className = "badge-danger";
+            pill.textContent = "执行失败";
+            meta.textContent = task.error || "";
+          }
+
+          const logBox = document.getElementById("logBox");
+          logBox.textContent = (task.logs || []).join("\n") || "任务启动中...";
+          logBox.scrollTop = logBox.scrollHeight;
+
+          if (task.status !== "running") {
+            clearInterval(pollTimer);
+            pollTimer = null;
+            document.getElementById("runBtn").disabled = false;
+            document.getElementById("rebuildAnchorsBtn").disabled = false;
+            if (task.status === "succeeded" && (task.kind === "generate" || task.kind === "scheduled_daily") && task.result) {
+              renderResult(task.result);
+              showToast("套图生成完成！");
+            } else if (task.status === "succeeded" && task.kind === "rebuild_anchors") {
+              await loadGroups();
+              showToast("该锚点组 4 张基准图已生成完成！");
+            }
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      };
+      poll();
+      pollTimer = setInterval(poll, 1800);
+    }
+
+    async function publishCurrentRun() {
+      if (!currentResult?.run_id) return;
+      try {
+        const res = await api(`/api/history/${currentResult.run_id}/publish-wechat`, { method: "POST" });
+        showToast("已存入公众号草稿箱: " + res.media_id);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function loadHistory() {
+      const data = await api("/api/history");
+      historyRuns = data.runs || [];
+      outputRootPath = data.output_root || "";
+      const totalImgs = historyRuns.reduce((sum, r) => sum + (r.images?.length || 0), 0);
+      document.getElementById("historyStatsBadge").textContent = `${historyRuns.length} 批次 · ${totalImgs} 张成片`;
+      renderHistoryGrid();
+    }
+
+    function renderHistoryGrid() {
+      const kw = (document.getElementById("historySearchInput").value || "").trim().toLowerCase();
+      const gf = document.getElementById("historyGroupFilter").value;
+      const filtered = historyRuns.filter(r => {
+        if (gf && r.anchor_group_name !== gf) return false;
+        if (kw) {
+          const blob = `${r.title} ${r.outfit} ${r.caption} ${r.run_id}`.toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("historyWaterfallGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="muted" style="grid-column:1/-1;padding:20px 0;">暂无匹配的历史作品记录</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const cover = r.images[0] || {};
+        const qa = cover.qa || {};
+        const qaPill = qa.score ? `总分 ${qa.score}/10 · 脸 ${qa.identity_score ?? "-"}` : `${r.images.length} 张`;
+        return `
+          <article class="look-card">
+            <div class="look-media" onclick="openHistoryDetail('${escapeHtml(r.run_id)}')">
+              <img src="${escapeHtml(cover.url || "")}" alt="${escapeHtml(r.title)}" />
+              <div class="qa-float">
+                <span class="qa-pill-dark">${escapeHtml(qaPill)}</span>
+                <span class="qa-pill-dark">${r.images.length} 张</span>
+              </div>
+            </div>
+            <div class="look-footer" style="gap:6px;">
+              <div class="look-footer-top">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.title)}</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.outfit || "")}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
+                <span class="badge-champagne" style="max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.anchor_group_name || r.run_id)}</span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openHistoryDetail('${escapeHtml(r.run_id)}')">查看</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder('${escapeHtml(r.output_dir.replace(/\\/g, "\\\\"))}')">目录</button>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function openHistoryDetail(runId) {
+      const r = historyRuns.find(item => item.run_id === runId);
+      if (!r) return;
+      selectedHistory = r;
+      document.getElementById("historyDetailPanel").classList.add("open");
+      document.getElementById("histDetailTitle").textContent = `${r.title} ${r.anchor_group_name ? "[" + r.anchor_group_name + "]" : ""}`;
+      document.getElementById("histDetailPath").textContent = r.output_dir;
+      document.getElementById("histDetailCaption").textContent = `${r.caption || ""}\n\n穿搭：${r.outfit || ""}`.trim();
+      document.getElementById("histDetailGallery").innerHTML = r.images.map((img, i) => {
+        const qa = img.qa || {};
+        const tag = qa.score ? `总分 ${qa.score}/10 · 脸 ${qa.identity_score ?? "-"} · 真 ${qa.realism_score ?? "-"}` : img.name;
+        return `
+          <article class="look-card">
+            <div class="look-media" onclick="openLightbox('${escapeHtml(img.url)}')">
+              <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.name)}" />
+              <div class="qa-float"><span class="qa-pill-dark">${escapeHtml(tag)}</span></div>
+            </div>
+            <div class="look-footer">
+              <div class="look-footer-top">
+                <span>Look ${String(i + 1).padStart(2, "0")}</span>
+                <span class="muted mono" style="font-size:11px;">${escapeHtml(img.name)}</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;">${escapeHtml(qa.summary || "")}</div>
+            </div>
+          </article>`;
+      }).join("");
+      document.getElementById("historyDetailPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeHistoryDetail() {
+      document.getElementById("historyDetailPanel").classList.remove("open");
+    }
+
+    async function publishSelectedHistory() {
+      if (!selectedHistory?.run_id) return;
+      try {
+        const res = await api(`/api/history/${selectedHistory.run_id}/publish-wechat`, { method: "POST" });
+        showToast("已存入公众号草稿箱: " + res.media_id);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function loadScheduler() {
+      await loadGroups();
+      const s = await api("/api/scheduler");
+      document.getElementById("schedEnabled").checked = !!s.enabled;
+      document.getElementById("schedGroupSelect").value = s.anchor_group || "";
+      document.getElementById("schedTime").value = s.time || "09:30";
+      document.getElementById("schedCount").value = s.image_count || 4;
+      document.getElementById("schedTheme").value = s.theme || "";
+      document.getElementById("schedQa").checked = s.enable_qa !== false;
+      document.getElementById("schedWechat").checked = s.publish_wechat !== false;
+      document.getElementById("schedLastRun").textContent = s.last_run_date
+        ? "最近一次定时触发日期：" + s.last_run_date
+        : "尚未触发过定时任务";
+    }
+
+    async function saveScheduler() {
+      try {
+        await api("/api/scheduler", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            enabled: document.getElementById("schedEnabled").checked,
+            anchor_group: document.getElementById("schedGroupSelect").value,
+            time: document.getElementById("schedTime").value || "09:30",
+            image_count: Number(document.getElementById("schedCount").value || 4),
+            theme: document.getElementById("schedTheme").value.trim(),
+            enable_qa: document.getElementById("schedQa").checked,
+            publish_wechat: document.getElementById("schedWechat").checked,
+          }),
+        });
+        showToast("定时任务设置已保存");
+        loadScheduler();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function loadConfig() {
+      const c = await api("/api/config");
+      document.getElementById("configStatusBadges").innerHTML =
+        `<span class="${c.ark_api_key_set ? "badge-sage" : "badge-danger"}">火山方舟密钥：${c.ark_api_key_set ? "已配置" : "未配置"}</span>` +
+        `<span class="${c.wechat_configured ? "badge-sage" : "badge-champagne"}">公众号草稿：${c.wechat_configured ? "已配置" : "未配置"}</span>` +
+        `<span class="${c.feishu_configured ? "badge-sage" : "badge-champagne"}">飞书通知：${c.feishu_configured ? "已配置" : "未配置"}</span>`;
+      document.getElementById("cfgImageModel").value = c.ark_image_model || "";
+      document.getElementById("cfgLlmModel").value = c.ark_llm_model || "";
+      document.getElementById("cfgWechatId").value = c.wechat_app_id || "";
+      document.getElementById("cfgFeishu").value = c.feishu_webhook_url || "";
+      document.getElementById("imageCount").value = c.daily_image_count || 4;
+      document.getElementById("qaMinScore").value = c.qa_min_score || 7;
+      document.getElementById("maxRetry").value = c.max_retry_per_image ?? 2;
+      document.getElementById("addGrain").checked = c.add_subtle_grain !== false;
+    }
+
+    async function saveConfig() {
+      try {
+        await api("/api/config", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ark_api_key: document.getElementById("cfgApiKey").value || null,
+            ark_image_model: document.getElementById("cfgImageModel").value.trim(),
+            ark_llm_model: document.getElementById("cfgLlmModel").value.trim(),
+            wechat_app_id: document.getElementById("cfgWechatId").value.trim(),
+            wechat_app_secret: document.getElementById("cfgWechatSecret").value || null,
+            feishu_webhook_url: document.getElementById("cfgFeishu").value.trim(),
+          }),
+        });
+        document.getElementById("cfgApiKey").value = "";
+        document.getElementById("cfgWechatSecret").value = "";
+        showToast(".env 配置已安全保存");
+        loadConfig();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function boot() {
+      await Promise.all([loadGroups(), loadConfig()]);
+      const latest = await api("/api/tasks/latest");
+      if (latest.task) {
+        if (latest.task.status === "running") {
+          document.getElementById("runBtn").disabled = true;
+          startPollingTask(latest.task.task_id);
+        } else {
+          document.getElementById("logBox").textContent = (latest.task.logs || []).join("\n");
+          if (latest.task.result && (latest.task.kind === "generate" || latest.task.kind === "scheduled_daily")) {
+            renderResult(latest.task.result);
+          }
+        }
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>
