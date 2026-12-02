@@ -749,6 +749,185 @@
 
     .modal-panel.open { display: block; }
 
+    /* Usage Dashboard & Model Switching */
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .usage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-soft);
+      color: #166534;
+      border: 1px solid #C6E8C2;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .usage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .usage-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .trend-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 184px;
+      padding: 18px 8px 6px;
+      border-bottom: 1px solid var(--hairline);
+      overflow-x: auto;
+    }
+
+    .trend-col {
+      flex: 1 1 0;
+      min-width: 34px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .trend-val {
+      font-size: 10px;
+      color: var(--ink-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .trend-bar-wrap {
+      width: 100%;
+      max-width: 34px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .trend-bar {
+      width: 100%;
+      min-height: 4px;
+      background: linear-gradient(180deg, var(--emerald) 0%, #059649 100%);
+      border-radius: 6px 6px 2px 2px;
+      transition: height 0.25s ease, opacity 0.2s ease;
+    }
+
+    .trend-bar.is-zero {
+      background: var(--hairline);
+      min-height: 3px;
+    }
+
+    .trend-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: #FAF9F6;
+    }
+
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* Lightbox & Toast */
     .lightbox {
       position: fixed;
@@ -786,6 +965,167 @@
       display: none;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
     }
+
+    /* Multi-User Auth, Wallet & Superadmin Console */
+    .admin-only { display: none !important; }
+    body.is-superadmin .admin-only { display: inline-flex !important; }
+    body.is-superadmin button.admin-only.tab-btn { display: inline-flex !important; }
+
+    .account-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .balance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid #C6E8C2;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .balance-pill.low {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #B91C1C;
+    }
+
+    .btn-alipay {
+      background: #1677FF;
+      color: #FFFFFF;
+      border-color: #1677FF;
+    }
+
+    .btn-alipay:hover {
+      background: #0958D9;
+      border-color: #0958D9;
+    }
+
+    .low-balance-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      font-size: 12.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .low-balance-banner.show { display: flex; }
+
+    .wallet-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .wallet-hero { grid-template-columns: 1fr; }
+    }
+
+    .amount-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .amount-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .amount-chip.active, .amount-chip:hover {
+      border-color: #1677FF;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(247, 246, 243, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-overlay.open { display: flex; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(20, 20, 19, 0.12);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: rgba(20, 20, 19, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface-bright);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .badge-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .inline-num-input {
+      width: 86px !important;
+      padding: 5px 7px !important;
+      font-size: 12px !important;
+    }
   </style>
 </head>
 <body>
@@ -803,11 +1143,23 @@
       <nav aria-label="工作台主导航">
         <div role="tablist" class="nav-track">
           <button type="button" class="tab-btn active" onclick="switchTab('studio', this)">提示词出图</button>
+          <button type="button" class="tab-btn" id="navSwapBtn" onclick="switchTab('swap', this); updateSwapCostEstimate();">换背景 / 换穿搭</button>
           <button type="button" class="tab-btn" onclick="switchTab('history', this); loadHistory();">历史作品库</button>
           <button type="button" class="tab-btn" onclick="switchTab('groups', this); loadGroups();">多锚点组管理</button>
-          <button type="button" class="tab-btn" onclick="switchTab('settings', this); loadScheduler(); loadConfig();">定时与配置</button>
+          <button type="button" class="tab-btn" id="navUsageBtn" onclick="switchTab('usage', this); loadWallet(); loadStatement(); loadPricing(); loadModels(); loadUsage();">用量与钱包</button>
+          <button type="button" class="tab-btn admin-only" onclick="switchTab('admin', this); loadAdminConsole();">超管控制台</button>
+          <button type="button" class="tab-btn admin-only" onclick="switchTab('settings', this); loadModels(); loadScheduler(); loadConfig();">定时与配置</button>
         </div>
       </nav>
+
+      <div class="account-bar" id="headerAccountBar" style="display:none;">
+        <button type="button" class="balance-pill" id="headerBalancePill" onclick="goWalletRecharge()" title="点击查看余额或支付宝充值">
+          余额 <span id="headerBalanceText">¥0.0000</span>
+        </button>
+        <button type="button" class="badge-champagne" id="headerUserBadge" onclick="openAccountModal()" style="cursor:pointer;" title="点击进入个人账户管理与改密">-</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openAccountModal()">账户管理</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="logout()">退出</button>
+      </div>
     </div>
   </header>
 
@@ -847,10 +1199,21 @@
 
           <div class="chips" id="outfitChips"></div>
 
+          <div class="row-2" style="margin-top:12px;">
+            <div>
+              <label class="field-label" for="studioImageModel">生图模型（支持本次切换）</label>
+              <select id="studioImageModel" onchange="updateStudioCostEstimate()"></select>
+            </div>
+            <div>
+              <label class="field-label" for="studioLlmModel">文案/质检模型</label>
+              <select id="studioLlmModel" onchange="updateStudioCostEstimate()"></select>
+            </div>
+          </div>
+
           <div class="param-grid-3">
             <div>
               <label class="field-label" for="imageCount">生成张数</label>
-              <input type="number" id="imageCount" min="1" max="8" value="4" />
+              <input type="number" id="imageCount" min="1" max="8" value="4" oninput="updateStudioCostEstimate()" />
             </div>
             <div>
               <label class="field-label" for="qaMinScore">质检最低分</label>
@@ -865,7 +1228,7 @@
           <div style="margin-top:12px;">
             <div class="switch-row">
               <span>多模态视觉质检（锁脸 / 身材 / 真实感）</span>
-              <label class="switch"><input type="checkbox" id="enableQa" checked /><span class="slider"></span></label>
+              <label class="switch"><input type="checkbox" id="enableQa" checked onchange="updateStudioCostEstimate()" /><span class="slider"></span></label>
             </div>
             <div class="switch-row">
               <span>轻微手机颗粒感 &amp; 去 AI 元数据</span>
@@ -875,6 +1238,16 @@
               <span>生成后自动存公众号草稿箱</span>
               <label class="switch"><input type="checkbox" id="publishWechat" checked /><span class="slider"></span></label>
             </div>
+          </div>
+
+          <div id="studioCostEstimate" style="margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--canvas);border:1px solid var(--hairline);font-size:12px;color:var(--ink-muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span>预计本次费用：计算中...</span>
+            <span class="mono" style="font-weight:600;color:var(--ink);">-</span>
+          </div>
+
+          <div class="low-balance-banner" id="studioLowBalanceBanner">
+            <span>当前余额不足（<strong id="studioLowBalVal">¥0.0000</strong>），请先充值后再使用出图功能。</span>
+            <button type="button" class="btn btn-alipay btn-sm" onclick="goWalletRecharge()">去支付宝充值</button>
           </div>
 
           <button type="button" class="btn btn-primary btn-full" id="runBtn" onclick="startGenerate()">✨ 立即开始生成</button>
@@ -901,7 +1274,7 @@
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="copyText(currentResult?.output_dir, '已复制保存路径')">📋 复制路径</button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder(currentResult?.output_dir)">📂 打开文件夹</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-only" onclick="openFolder(currentResult?.output_dir)">📂 打开文件夹</button>
               </div>
             </div>
 
@@ -910,6 +1283,7 @@
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <span class="badge-champagne" id="resultGroupTag">小绿书图文全案</span>
                   <span class="muted mono" id="resultCountTag"></span>
+                  <span class="usage-pill" id="resultUsageTag" style="display:none;"></span>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="btn btn-secondary btn-sm" onclick="copyCaption()">📋 复制标题文案</button>
@@ -932,6 +1306,143 @@
       </div>
     </section>
 
+    <!-- ==================== Tab 1.5: 换背景 / 换穿搭（三模式融合） ==================== -->
+    <section id="tab-swap" class="tab-panel">
+      <div class="studio-grid">
+        <aside class="card">
+          <div class="card-header">
+            <h2 class="card-title">人物 · 穿搭 · 场景无痕融合</h2>
+            <span class="badge-sage">真实实拍感</span>
+          </div>
+
+          <label class="field-label" style="margin-top:0;">选择替换模式</label>
+          <div class="seg-track" style="margin-bottom:10px;">
+            <button type="button" class="seg-btn active" id="swapModeBg" onclick="setSwapMode('bg_only')">仅换背景</button>
+            <button type="button" class="seg-btn" id="swapModeOutfit" onclick="setSwapMode('outfit_only')">人不变·换穿搭</button>
+            <button type="button" class="seg-btn" id="swapModeBoth" onclick="setSwapMode('both')">换穿搭+换背景</button>
+          </div>
+          <p class="muted" id="swapModeHint" style="margin:0 0 12px;font-size:12px;line-height:1.5;">
+            保留前 N 张人物照的穿搭、身材与姿态，替换为目标背景图中的新环境，自动裁剪黑边、统一色温并补全地面影子。
+          </p>
+
+          <label class="field-label" for="swapSubjectFiles">1. 上传源人物原图（支持多张 1~8 张，锁人设与姿态）</label>
+          <input type="file" id="swapSubjectFiles" accept="image/*" multiple onchange="onSwapSubjectsSelected()" />
+          <div class="mini-anchor-strip" id="swapSubjectPreview" style="margin-top:8px;"></div>
+
+          <div id="swapOutfitBlock" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:var(--canvas);border:1px solid var(--hairline);">
+            <label class="field-label" for="swapOutfitFile" style="margin-top:0;">2. 目标穿搭参考图（选填；也可直接下方文字描述穿搭）</label>
+            <input type="file" id="swapOutfitFile" accept="image/*" onchange="onSwapOutfitSelected()" />
+            <div id="swapOutfitPreview" style="margin-top:8px;"></div>
+
+            <label class="field-label" for="swapOutfitPrompt">目标穿搭文字描述（可单独使用，或与穿搭图搭配细化）</label>
+            <textarea id="swapOutfitPrompt" rows="2" placeholder="例如：深咖色双排扣收腰西装短裙 + 透肉黑丝 + 黑色尖头细高跟，手拎黑色腋下包"></textarea>
+            <div class="chips" style="margin-top:8px;">
+              <button type="button" class="chip" onclick="pickSwapOutfitPreset('深咖色双排扣收腰西装短裙 + 透肉黑丝 + 黑色尖头细高跟，精致都市御姐感')">深咖西装短裙+黑丝</button>
+              <button type="button" class="chip" onclick="pickSwapOutfitPreset('米白色软糯羊绒针织开衫 + 黑色高腰百褶短裙 + 黑丝与玛丽珍鞋')">米白羊绒开衫+百褶裙</button>
+              <button type="button" class="chip" onclick="pickSwapOutfitPreset('黑色短款修身皮衣 + 灰色针织高领修身内搭 + 高腰包臀短裙 + 长靴')">黑色短皮衣+包臀裙</button>
+              <button type="button" class="chip" onclick="pickSwapOutfitPreset('燕麦色长款双面呢大衣敞穿 + 白色修身打底 + 焦糖色阔腿裤 + 乐福鞋')">燕麦大衣+阔腿裤</button>
+            </div>
+          </div>
+
+          <div id="swapBgBlock" style="margin-top:12px;">
+            <label class="field-label" for="swapBgFile" id="swapBgLabel">2. 上传目标新背景图（1 张）</label>
+            <input type="file" id="swapBgFile" accept="image/*" onchange="onSwapBgSelected()" />
+            <div id="swapBgPreview" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="row-2" style="margin-top:12px;">
+            <div>
+              <label class="field-label" for="swapImageModel">生图模型</label>
+              <select id="swapImageModel" onchange="updateSwapCostEstimate()"></select>
+            </div>
+            <div>
+              <label class="field-label" for="swapLlmModel">视觉质检模型</label>
+              <select id="swapLlmModel" onchange="updateSwapCostEstimate()"></select>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="switch-row" id="swapExtractCleanBgRow">
+              <span>先抹除目标图原人物/水印，提取纯净空镜底图</span>
+              <label class="switch"><input type="checkbox" id="swapExtractCleanBg" checked onchange="updateSwapCostEstimate()" /><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+              <span>去除源图卡通贴纸（还原真实手持手机挡脸）</span>
+              <label class="switch"><input type="checkbox" id="swapRemoveStickers" checked /><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+              <span>多模态质检与自动重抽优化（强烈建议）</span>
+              <label class="switch"><input type="checkbox" id="swapEnableQa" checked onchange="updateSwapCostEstimate()" /><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+              <span>叠加轻微真实手机颗粒感（去 AI 味）</span>
+              <label class="switch"><input type="checkbox" id="swapAddGrain" checked /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <label class="field-label" for="swapExtraPrompt">补充微调要求（选填）</label>
+          <textarea id="swapExtraPrompt" rows="2" placeholder="例如：保持自然室内暖光，服装褶皱与鞋底接触阴影真实，保留手机实拍质感"></textarea>
+
+          <div id="swapCostEstimate" style="margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--canvas);border:1px solid var(--hairline);font-size:12px;color:var(--ink-muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span>请上传所需图片后自动估算</span>
+            <span class="mono" style="font-weight:600;color:var(--ink);">-</span>
+          </div>
+
+          <div class="low-balance-banner" id="swapLowBalanceBanner">
+            <span>当前余额不足（<strong id="swapLowBalVal">¥0.0000</strong>），请先充值后再继续操作。</span>
+            <button type="button" class="btn btn-alipay btn-sm" onclick="goWalletRecharge()">去支付宝充值</button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="swapRunBtn" onclick="startSceneSwap()">🪄 开始生成融合</button>
+        </aside>
+
+        <div>
+          <div class="card-tight">
+            <div class="status-strip">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="badge-sage" id="swapStatusPill">空闲等待中</span>
+                <span class="muted" id="swapMetaText">支持：仅换背景 / 人不变·换穿搭 / 换穿搭+换背景</span>
+              </div>
+            </div>
+            <div class="log-drawer" id="swapLogBox">等待融合任务启动...</div>
+          </div>
+
+          <div id="swapResultSection" style="display:none;">
+            <div class="path-strip">
+              <div style="min-width:0;flex:1;">
+                <div class="muted" style="font-size:11px;">本地保存路径</div>
+                <div class="path-value" id="swapResultPath">-</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span class="badge-champagne" id="swapResultModeBadge" style="display:none;"></span>
+                <span class="usage-pill" id="swapResultUsageTag" style="display:none;"></span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyText(currentSwapResult?.output_dir, '已复制保存路径')">📋 复制路径</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-only" onclick="openFolder(currentSwapResult?.output_dir)">📂 打开文件夹</button>
+              </div>
+            </div>
+
+            <div class="card" id="swapCleanBgCard" style="display:none;margin-bottom:16px;">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h3 class="card-title">已提取干净环境底图（用于锁定一致场景）</h3>
+                <span class="badge-champagne">已抹除原人物与水印</span>
+              </div>
+              <div style="max-width:190px;cursor:pointer;" onclick="openLightbox(document.getElementById('swapCleanBgImg').src)">
+                <img id="swapCleanBgImg" src="" alt="干净背景" style="width:100%;border-radius:10px;border:1px solid var(--hairline);" />
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">融合结果画廊 (3:4 实拍)</h3>
+                <span class="muted">点击任意图片放大核对细节与质检得分，结果已同步进入历史作品库</span>
+              </div>
+              <div class="gallery-4" id="swapResultGallery"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== Tab 2: 历史作品库 ==================== -->
     <section id="tab-history" class="tab-panel">
       <div class="card">
@@ -945,7 +1456,7 @@
             <select id="historyGroupFilter" onchange="renderHistoryGrid()" style="width:220px;">
               <option value="">全部锚点人设</option>
             </select>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder(outputRootPath)">📂 打开输出总目录</button>
+            <button type="button" class="btn btn-secondary btn-sm admin-only" onclick="openFolder(outputRootPath)">📂 打开输出总目录</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="loadHistory()">刷新</button>
           </div>
         </div>
@@ -959,7 +1470,7 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyText(selectedHistory?.output_dir, '已复制保存路径')">复制路径</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder(selectedHistory?.output_dir)">📂 打开文件夹</button>
+              <button type="button" class="btn btn-secondary btn-sm admin-only" onclick="openFolder(selectedHistory?.output_dir)">📂 打开文件夹</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="copyHistCaption()">📋 复制文案</button>
               <button type="button" class="btn btn-primary btn-sm" onclick="publishSelectedHistory()">📤 存公众号草稿</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="closeHistoryDetail()">收起</button>
@@ -1073,7 +1584,394 @@
       </div>
     </section>
 
-    <!-- ==================== Tab 4: 定时与配置 ==================== -->
+    <!-- ==================== Tab 4: 用量统计与钱包充值 ==================== -->
+    <section id="tab-usage" class="tab-panel">
+      <!-- Wallet & Alipay Recharge Hero -->
+      <div class="wallet-hero">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <h2 class="card-title">我的账户余额与计费钱包</h2>
+              <p class="muted" style="margin:4px 0 0;font-size:12px;">每次生图与 Token 消耗将按平台费率从账户余额实时扣减</p>
+            </div>
+            <span class="badge-info" id="walletAlipayModeBadge">支付宝收款</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 14px;">
+            <div class="kpi-value" id="walletBalanceValue" style="font-size:34px;">¥0.0000</div>
+            <span class="muted" id="walletBalanceSummary" style="font-size:12.5px;">累计充值 ¥0.0000 · 累计消费 ¥0.0000</span>
+          </div>
+
+          <label class="field-label">支付宝在线充值金额（元 CNY）</label>
+          <div class="amount-chips">
+            <button type="button" class="amount-chip active" onclick="pickRechargeAmount(10, this)">¥10</button>
+            <button type="button" class="amount-chip" onclick="pickRechargeAmount(30, this)">¥30</button>
+            <button type="button" class="amount-chip" onclick="pickRechargeAmount(50, this)">¥50</button>
+            <button type="button" class="amount-chip" onclick="pickRechargeAmount(100, this)">¥100</button>
+            <button type="button" class="amount-chip" onclick="pickRechargeAmount(200, this)">¥200</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+            <input type="number" id="rechargeAmountInput" min="0.01" max="10000" step="0.01" value="10" style="width:150px;" />
+            <button type="button" class="btn btn-alipay" id="alipayRechargeBtn" onclick="createRecharge()">💙 支付宝立即充值</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadWallet()">刷新余额</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h2 class="card-title">充值订单与账户流水</h2>
+              <p class="muted" style="margin:4px 0 0;font-size:12px;">仅保留近期充值入账与每次模型扣费流水</p>
+            </div>
+            <div class="seg-track" style="margin:0;">
+              <button type="button" class="seg-btn active" id="walletTabOrders" onclick="setWalletLogMode('orders')">充值订单</button>
+              <button type="button" class="seg-btn" id="walletTabTx" onclick="setWalletLogMode('tx')">余额流水</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:215px;overflow-y:auto;">
+            <table class="data-table">
+              <thead id="walletLogHead"></thead>
+              <tbody id="walletLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 账单明细与对账中心 -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">账单明细与对账中心</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">支持按账单类型、日期范围、关键词查询每一笔充值与模型扣费明细，并可导出 CSV 对账单</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" id="statementSummaryBadges">
+            <span class="badge-sage" id="stmtInBadge">收入 +¥0.0000</span>
+            <span class="badge-danger" id="stmtOutBadge">支出 -¥0.0000</span>
+            <span class="badge-champagne" id="stmtCountBadge">0 条</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px;">
+          <div>
+            <label class="field-label">账单类型</label>
+            <select id="stmtTypeFilter" style="width:140px;" onchange="loadStatement()">
+              <option value="">全部类型</option>
+              <option value="recharge">支付宝充值</option>
+              <option value="consume">模型扣费</option>
+              <option value="admin_adjust">管理员调账</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">开始日期</label>
+            <input type="date" id="stmtStartDate" style="width:150px;" onchange="loadStatement()" />
+          </div>
+          <div>
+            <label class="field-label">结束日期</label>
+            <input type="date" id="stmtEndDate" style="width:150px;" onchange="loadStatement()" />
+          </div>
+          <div>
+            <label class="field-label">关键词 / 订单号</label>
+            <input type="text" id="stmtKeyword" placeholder="搜索模型、批次或单号..." style="width:200px;" onkeydown="if(event.key==='Enter') loadStatement();" />
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadStatement()">🔍 查询账单</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="resetStatementFilters()">重置</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportStatementCsv()">📥 导出 CSV 账单</button>
+        </div>
+        <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th class="admin-only">用户</th>
+                <th>类型</th>
+                <th>关联单号 / 批次</th>
+                <th>账单摘要</th>
+                <th>变动金额</th>
+                <th>变动后余额</th>
+              </tr>
+            </thead>
+            <tbody id="statementTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Current Pricing Rate Card -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <h2 class="card-title">当前模型计费价格表</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">超级管理员可在控制台实时调整下列费率，按实际 Token 与出图张数计费</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadPricing()">刷新费率</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>模型 ID</th>
+                <th>类型</th>
+                <th>计费模式</th>
+                <th>生图单价 (元/张)</th>
+                <th>输入单价 (元/千Tokens)</th>
+                <th>输出单价 (元/千Tokens)</th>
+              </tr>
+            </thead>
+            <tbody id="userPricingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="usage-toolbar">
+        <div class="usage-filter-group">
+          <div class="seg-track" style="margin:0;">
+            <button type="button" class="seg-btn active" id="rangeAll" onclick="setUsageRange('all')">全部累计</button>
+            <button type="button" class="seg-btn" id="rangeToday" onclick="setUsageRange('today')">今日</button>
+            <button type="button" class="seg-btn" id="rangeDay" onclick="setUsageRange('day')">按天</button>
+            <button type="button" class="seg-btn" id="rangeMonth" onclick="setUsageRange('month')">按月</button>
+          </div>
+          <input type="date" id="usageDateInput" style="display:none;width:155px;" onchange="loadUsage()" />
+          <input type="month" id="usageMonthInput" style="display:none;width:155px;" onchange="loadUsage()" />
+          <select id="usageUserFilter" class="admin-only" style="width:180px;" onchange="loadUsage()">
+            <option value="">全站所有用户</option>
+          </select>
+          <select id="usageModelFilter" style="width:230px;" onchange="loadUsage()">
+            <option value="">全部模型</option>
+          </select>
+        </div>
+        <div class="usage-filter-group">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadUsage()">刷新统计</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadModels(true)">同步方舟模型</button>
+          <button type="button" class="btn btn-danger btn-sm admin-only" onclick="clearUsage()">清空统计</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">生图总张数</div>
+          <div class="kpi-value" id="kpiImages">0</div>
+          <div class="kpi-sub" id="kpiImagesSub">今日 0 · 本月 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">累计 Token 消耗</div>
+          <div class="kpi-value" id="kpiTokens">0</div>
+          <div class="kpi-sub" id="kpiTokensSub">输入 0 · 输出 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">API 调用次数</div>
+          <div class="kpi-value" id="kpiCalls">0</div>
+          <div class="kpi-sub" id="kpiCallsSub">今日 0 · 本月 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">参考估算费用 (CNY)</div>
+          <div class="kpi-value" id="kpiCost">¥0.0000</div>
+          <div class="kpi-sub" id="kpiCostSub">今日 ¥0.0000 · 本月 ¥0.0000</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Token 与生图趋势</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">按天查看近期每日消耗，或按月查看历史月度汇总</p>
+          </div>
+          <div class="seg-track" style="margin:0;">
+            <button type="button" class="seg-btn active" id="trendBtnDaily" onclick="setTrendMode('daily')">按天 (近14天)</button>
+            <button type="button" class="seg-btn" id="trendBtnMonthly" onclick="setTrendMode('monthly')">按月 (近12月)</button>
+          </div>
+        </div>
+        <div class="trend-chart" id="usageTrendChart"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">各模型用量明细与默认模型切换</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">统计每个生图 / 文案质检模型的调用次数、Token 与费用，可一键设为默认模型</p>
+          </div>
+          <span class="badge-champagne mono" id="usageModelCountBadge">0 个模型</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>模型 ID</th>
+                <th>类型</th>
+                <th>调用次数</th>
+                <th>生图数</th>
+                <th>输入 Token</th>
+                <th>输出 Token</th>
+                <th>总 Token</th>
+                <th>参考估算费用</th>
+                <th>状态 / 操作</th>
+              </tr>
+            </thead>
+            <tbody id="usageModelTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">每次消耗记录</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">查看单次生成批次总消耗，或展开逐条模型 API 调用明细</p>
+          </div>
+          <div class="seg-track" style="margin:0;">
+            <button type="button" class="seg-btn active" id="detailBtnRun" onclick="setUsageDetailMode('run')">按生成批次</button>
+            <button type="button" class="seg-btn" id="detailBtnCall" onclick="setUsageDetailMode('call')">逐条 API 调用</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead id="usageDetailHead"></thead>
+            <tbody id="usageDetailBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 5: 超级管理员控制台 ==================== -->
+    <section id="tab-admin" class="tab-panel">
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label">全站用户数</div>
+          <div class="kpi-value" id="adminKpiUsers">0</div>
+          <div class="kpi-sub" id="adminKpiUsersSub">启用中 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">用户账户总余额</div>
+          <div class="kpi-value" id="adminKpiBalance">¥0.0000</div>
+          <div class="kpi-sub">待消费沉淀余额</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全站累计充值</div>
+          <div class="kpi-value" id="adminKpiRecharged">¥0.0000</div>
+          <div class="kpi-sub">含支付宝与手动入账</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全站累计模型消费</div>
+          <div class="kpi-value" id="adminKpiSpent">¥0.0000</div>
+          <div class="kpi-sub" id="adminKpiUsageSub">0 张图 · 0 tokens</div>
+        </div>
+      </div>
+
+      <!-- 模型计费管理 -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">模型计费管理（按张 / 按 Token / 混合计费）</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">调整任意模型单价或停用状态后，所有用户的下一次调用立即按新价格计费</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadModels(true).then(loadAdminPricing)">从方舟同步最新模型</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadAdminPricing()">刷新模型定价</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>模型 ID / 名称</th>
+                <th>类型</th>
+                <th>计费方式</th>
+                <th>单张价格 (元)</th>
+                <th>输入 (元/千Tokens)</th>
+                <th>输出 (元/千Tokens)</th>
+                <th>启用</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="adminPricingTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline);display:flex;gap:8px;flex-wrap:wrap;align-items:end;">
+          <div><label class="field-label">新增自定义模型 ID</label><input type="text" id="newPricingModelId" placeholder="ep-xxx 或模型 ID" style="width:210px;" /></div>
+          <div>
+            <label class="field-label">类型</label>
+            <select id="newPricingType" style="width:110px;">
+              <option value="image">生图 (image)</option>
+              <option value="llm">文本/质检 (llm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">计费方式</label>
+            <select id="newPricingMode" style="width:120px;">
+              <option value="per_image">按张计费</option>
+              <option value="token">按 Token</option>
+              <option value="hybrid">混合计费</option>
+            </select>
+          </div>
+          <div><label class="field-label">单张 (元)</label><input type="number" id="newPricingImg" step="0.01" value="0.20" class="inline-num-input" /></div>
+          <div><label class="field-label">输入/千Tok</label><input type="number" id="newPricingIn" step="0.0001" value="0.001" class="inline-num-input" /></div>
+          <div><label class="field-label">输出/千Tok</label><input type="number" id="newPricingOut" step="0.0001" value="0.003" class="inline-num-input" /></div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="createAdminModelPricing()">+ 添加/更新模型</button>
+        </div>
+      </div>
+
+      <!-- 用户用量与消费管理 -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">用户用量与消费明细</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">监控每位用户的余额、累计充值、实际消费金额、生图数量与 Token 消耗</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadAdminUsers()">刷新用户列表</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>用户 / 角色</th>
+                <th>当前余额</th>
+                <th>累计充值</th>
+                <th>累计消费</th>
+                <th>计费倍率</th>
+                <th>生图 / 调用</th>
+                <th>总 Token 消耗</th>
+                <th>状态</th>
+                <th>管理操作</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline);display:flex;gap:8px;flex-wrap:wrap;align-items:end;">
+          <div><label class="field-label">快速新增用户</label><input type="text" id="adminNewUsername" placeholder="用户名 (3~32位)" style="width:150px;" /></div>
+          <div><label class="field-label">显示名称</label><input type="text" id="adminNewDisplayName" placeholder="昵称" style="width:130px;" /></div>
+          <div><label class="field-label">初始密码</label><input type="password" id="adminNewPassword" placeholder="至少6位" style="width:130px;" /></div>
+          <div><label class="field-label">初始余额 (元)</label><input type="number" id="adminNewBalance" step="1" value="10" class="inline-num-input" /></div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="adminCreateUser()">+ 创建账号</button>
+        </div>
+      </div>
+
+      <!-- 全站充值订单记录 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">全站用户充值订单记录</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">包含支付宝付款订单与管理员手动调账入账记录</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadAdminRecharges()">刷新订单</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>创建时间</th>
+                <th>商户订单号</th>
+                <th>用户</th>
+                <th>金额</th>
+                <th>渠道</th>
+                <th>状态</th>
+                <th>支付宝交易号 / 备注</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="adminRechargesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 6: 定时与配置 ==================== -->
     <section id="tab-settings" class="tab-panel">
       <div class="settings-grid">
         <div class="card">
@@ -1093,6 +1991,16 @@
             <div><label class="field-label">每天执行时间</label><input type="time" id="schedTime" value="09:30" /></div>
             <div><label class="field-label">每次生成张数</label><input type="number" id="schedCount" min="1" max="8" value="4" /></div>
           </div>
+          <div class="row-2">
+            <div>
+              <label class="field-label">定时任务生图模型</label>
+              <select id="schedImageModel"></select>
+            </div>
+            <div>
+              <label class="field-label">定时任务文案/质检模型</label>
+              <select id="schedLlmModel"></select>
+            </div>
+          </div>
           <div style="margin-top:12px;">
             <label class="field-label">固定主题词（可选，留空则每天不撞衫轮换）</label>
             <input type="text" id="schedTheme" placeholder="留空自动不撞衫策划" />
@@ -1111,7 +2019,10 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">火山方舟与公众号配置 (.env)</h2>
-            <button type="button" class="btn btn-primary btn-sm" onclick="saveConfig()">💾 保存配置</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadModels(true)">同步方舟模型</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveConfig()">💾 保存配置</button>
+            </div>
           </div>
           <div id="configStatusBadges" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
 
@@ -1119,8 +2030,18 @@
           <input type="password" id="cfgApiKey" placeholder="如需更换请输入新的 ARK_API_KEY" />
 
           <div class="row-2">
-            <div><label class="field-label">生图模型 ID</label><input type="text" id="cfgImageModel" /></div>
-            <div><label class="field-label">文案/质检模型 ID</label><input type="text" id="cfgLlmModel" /></div>
+            <div>
+              <label class="field-label">生图默认模型快速切换</label>
+              <select id="cfgImageModelPreset" onchange="if(this.value) document.getElementById('cfgImageModel').value=this.value;"></select>
+            </div>
+            <div>
+              <label class="field-label">文案/质检默认模型快速切换</label>
+              <select id="cfgLlmModelPreset" onchange="if(this.value) document.getElementById('cfgLlmModel').value=this.value;"></select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div><label class="field-label">生图默认模型 ID（可手填）</label><input type="text" id="cfgImageModel" /></div>
+            <div><label class="field-label">文案/质检默认模型 ID（可手填）</label><input type="text" id="cfgLlmModel" /></div>
           </div>
           <div class="row-2">
             <div><label class="field-label">微信公众号 AppID（选填）</label><input type="text" id="cfgWechatId" /></div>
@@ -1132,8 +2053,250 @@
           </div>
         </div>
       </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">支付宝收款配置 (.env)</h2>
+            <p class="muted" style="margin:4px 0 0;font-size:12px;">支持官方支付宝电脑网站支付 / 沙箱联调；未填写密钥时默认启用本地测试收银台</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge-info" id="cfgAlipayModeBadge">mock_test</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveConfig()">💾 保存支付宝配置</button>
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">运行模式 (ALIPAY_MODE)</label>
+            <select id="cfgAlipayMode">
+              <option value="mock_test">本地测试收银台 (mock_test)</option>
+              <option value="sandbox">支付宝沙箱环境 (sandbox)</option>
+              <option value="official">支付宝官方正式环境 (official)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">支付宝 AppID (ALIPAY_APP_ID)</label>
+            <input type="text" id="cfgAlipayAppId" placeholder="例如 202100..." />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">应用私钥 RSA2（留空则保持不变）</label>
+            <input type="password" id="cfgAlipayPrivKey" placeholder="PKCS8 私钥或单行 Base64" />
+          </div>
+          <div>
+            <label class="field-label">支付宝公钥 RSA2（留空则保持不变）</label>
+            <input type="password" id="cfgAlipayPubKey" placeholder="支付宝平台公钥或单行 Base64" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">异步回调地址 (ALIPAY_NOTIFY_URL)</label>
+            <input type="text" id="cfgAlipayNotify" placeholder="https://你的域名/api/alipay/notify" />
+          </div>
+          <div>
+            <label class="field-label">同步回跳地址 (ALIPAY_RETURN_URL)</label>
+            <input type="text" id="cfgAlipayReturn" placeholder="http://127.0.0.1:8765/#wallet" />
+          </div>
+        </div>
+        <div class="switch-row" style="margin-top:8px;">
+          <span>未配置真实密钥时允许本地模拟充值测试 (ALIPAY_ALLOW_MOCK)</span>
+          <label class="switch"><input type="checkbox" id="cfgAlipayAllowMock" checked /><span class="slider"></span></label>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- 登录 / 注册弹窗 -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <span class="brand-mark">X</span>
+        <div>
+          <h2 style="margin:0;font-size:18px;font-weight:700;">MuseStudio AI 工作台</h2>
+          <div class="muted" style="font-size:12px;">请登录账号查看个人用量、余额与创作记录</div>
+        </div>
+      </div>
+      <div class="seg-track" style="margin-bottom:14px;">
+        <button type="button" class="seg-btn active" id="authTabLogin" onclick="setAuthTab('login')">账号登录</button>
+        <button type="button" class="seg-btn" id="authTabRegister" onclick="setAuthTab('register')">新用户注册</button>
+      </div>
+      <div id="authErrorBox" class="muted" style="display:none;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:8px 10px;border-radius:8px;margin-bottom:12px;font-size:12px;"></div>
+      <form onsubmit="submitAuth(event)">
+        <div style="margin-bottom:10px;">
+          <label class="field-label">用户名</label>
+          <input type="text" id="authUsername" placeholder="3~32位字母/数字/下划线" required />
+        </div>
+        <div id="authDisplayNameWrap" style="display:none;margin-bottom:10px;">
+          <label class="field-label">昵称（选填）</label>
+          <input type="text" id="authDisplayName" placeholder="例如：小鹿工作室" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label">密码</label>
+          <input type="password" id="authPassword" placeholder="至少 6 位" required />
+        </div>
+        <div id="authConfirmPasswordWrap" style="display:none;margin-bottom:14px;">
+          <label class="field-label">确认密码</label>
+          <input type="password" id="authConfirmPassword" placeholder="再次输入密码确认" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">登录工作台</button>
+      </form>
+      <p class="muted" style="margin:14px 0 0;font-size:11.5px;line-height:1.5;">
+        初始超级管理员默认账号：<span class="mono">admin</span>（默认密码可在 <span class="mono">.env</span> 中通过 <span class="mono">ADMIN_PASSWORD</span> 自定义）。新注册普通用户初始余额为 ¥0，可体验支付宝在线充值与按量计费。
+      </p>
+    </div>
+  </div>
+
+  <!-- 支付宝收银台弹窗（本地测试 / 实时查单） -->
+  <div class="modal-backdrop" id="alipayCheckoutModal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:10px;">
+        <h3 class="card-title">支付宝收银台</h3>
+        <span class="badge-info" id="checkoutModeBadge">本地测试</span>
+      </div>
+      <div style="padding:12px;border-radius:10px;background:var(--canvas);border:1px solid var(--hairline);margin-bottom:14px;">
+        <div class="muted" style="font-size:12px;">商户订单号：<span class="mono" id="checkoutOrderNo">-</span></div>
+        <div style="font-size:28px;font-weight:700;margin-top:6px;color:#1677FF;" id="checkoutAmount">¥0.00</div>
+      </div>
+      <p class="muted" id="checkoutHintText" style="font-size:12.5px;line-height:1.55;margin:0 0 16px;"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeCheckoutModal()">关闭</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="checkoutPollBtn" style="display:none;" onclick="pollActiveRechargeOrder(true)">我已完成支付 · 刷新到账</button>
+        <button type="button" class="btn btn-alipay" id="checkoutMockConfirmBtn" style="display:none;" onclick="confirmMockPay()">💙 确认完成支付宝模拟付款</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 超管手动调账弹窗 -->
+  <div class="modal-backdrop" id="adminAdjustModal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:10px;">
+        <h3 class="card-title">用户账户调账 / 充值</h3>
+        <span class="badge-champagne mono" id="adjustTargetUserLabel">-</span>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">调整金额（正数=充值入账，负数=扣减余额，单位：元）</label>
+        <input type="number" id="adjustDeltaInput" step="0.01" value="50" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="field-label">调账备注说明</label>
+        <input type="text" id="adjustNoteInput" placeholder="例如：线下转账入账 / 测试体验金" />
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeAdjustModal()">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="submitAdjustBalance()">确认执行调账</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 个人账户管理弹窗（修改昵称 / 修改密码 / 登录设备会话） -->
+  <div class="modal-backdrop" id="accountModal">
+    <div class="modal-box" style="max-width:560px;max-height:88vh;overflow-y:auto;">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h3 class="card-title">个人账户管理</h3>
+          <div class="muted mono" id="acctMetaText" style="font-size:11.5px;margin-top:4px;">-</div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeAccountModal()">关闭</button>
+      </div>
+
+      <div style="padding:12px;border-radius:10px;background:var(--canvas);border:1px solid var(--hairline);margin-bottom:14px;">
+        <div class="field-label" style="margin-top:0;">账户资料</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="acctDisplayNameInput" placeholder="显示名称 / 工作室名" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveMyProfile()" style="white-space:nowrap;">保存昵称</button>
+        </div>
+        <div class="muted" id="acctBillingRateHint" style="font-size:11.5px;margin-top:8px;">当前账户计费倍率：1.0x</div>
+      </div>
+
+      <div style="padding:12px;border-radius:10px;background:var(--canvas);border:1px solid var(--hairline);margin-bottom:14px;">
+        <div class="field-label" style="margin-top:0;">修改登录密码</div>
+        <div style="display:grid;gap:8px;">
+          <input type="password" id="acctOldPwd" placeholder="当前原密码" />
+          <input type="password" id="acctNewPwd" placeholder="新密码（至少 6 位）" />
+          <input type="password" id="acctConfirmPwd" placeholder="再次确认新密码" />
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitChangePassword()">更新密码</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span class="field-label" style="margin:0;">当前活跃登录会话</span>
+          <button type="button" class="btn btn-danger btn-sm" onclick="logoutOtherSessions()">下线其他设备</button>
+        </div>
+        <div class="table-wrap" style="max-height:160px;overflow-y:auto;">
+          <table class="data-table">
+            <thead><tr><th>会话令牌</th><th>登录时间</th><th>过期时间</th><th>状态</th></tr></thead>
+            <tbody id="acctSessionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 超管编辑用户（角色 / 独立计费折扣倍率 / 重置密码）弹窗 -->
+  <div class="modal-backdrop" id="adminEditUserModal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:12px;">
+        <h3 class="card-title">编辑用户权限与计费倍率</h3>
+        <span class="badge-champagne mono" id="editUserTargetLabel">-</span>
+      </div>
+      <div style="display:grid;gap:10px;margin-bottom:14px;">
+        <div>
+          <label class="field-label">账号角色</label>
+          <select id="editUserRole">
+            <option value="user">普通用户 (user)</option>
+            <option value="superadmin">超级管理员 (superadmin)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">独立计费折扣倍率（1.0=原价，0.8=八折，0=免费内部号）</label>
+          <input type="number" id="editUserDiscount" min="0" max="5" step="0.05" value="1.0" />
+        </div>
+        <div>
+          <label class="field-label">重置登录密码（可选，留空表示不修改密码）</label>
+          <input type="password" id="editUserNewPwd" placeholder="如需重置请输入至少 6 位新密码" />
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeEditUserModal()">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="submitEditUser()">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 超管用户账单与消费审计弹窗 -->
+  <div class="modal-backdrop" id="adminUserDetailModal">
+    <div class="modal-box" style="max-width:780px;max-height:88vh;overflow-y:auto;">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h3 class="card-title" id="auditModalTitle">用户账单与消费审计</h3>
+          <div class="muted mono" id="auditModalSub" style="font-size:11.5px;margin-top:4px;">-</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="auditExportCsvBtn">导出该用户 CSV 账单</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeAdminUserDetailModal()">关闭</button>
+        </div>
+      </div>
+      <div class="kpi-grid-4" id="auditKpiGrid" style="margin-bottom:14px;"></div>
+      <h4 class="field-label">近期充值订单</h4>
+      <div class="table-wrap" style="max-height:170px;overflow-y:auto;margin-bottom:14px;">
+        <table class="data-table">
+          <thead><tr><th>时间</th><th>订单号</th><th>金额</th><th>渠道</th><th>状态</th></tr></thead>
+          <tbody id="auditOrdersBody"></tbody>
+        </table>
+      </div>
+      <h4 class="field-label">账单扣费与入账流水</h4>
+      <div class="table-wrap" style="max-height:220px;overflow-y:auto;">
+        <table class="data-table">
+          <thead><tr><th>时间</th><th>类型</th><th>摘要</th><th>变动金额</th><th>余额</th></tr></thead>
+          <tbody id="auditTxBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
   <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
     <img id="lightboxImg" src="" alt="预览大图" />
@@ -1154,6 +2317,309 @@
     let editingGroup = null;
     let summaryOpen = true;
     let logOpen = true;
+    let modelCatalog = { default_image_model: "", default_llm_model: "", image_models: [], llm_models: [] };
+    let usageRangeType = "all";
+    let usageTrendMode = "daily";
+    let usageDetailMode = "run";
+    let lastUsageData = null;
+    let currentUser = null;
+    let alipayStatus = { mode: "mock_test", is_mock: true };
+    let authMode = "login";
+    let walletData = null;
+    let walletLogMode = "orders";
+    let activeRechargeOrderNo = "";
+    let checkoutPollTimer = null;
+    let adjustTargetUserId = null;
+    let editTargetUserId = null;
+    let adminUsersCache = [];
+    let currentSwapResult = null;
+    let swapObjectUrls = [];
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("zh-CN");
+    }
+
+    function fmtCost(v) {
+      return "¥" + Number(v || 0).toFixed(4);
+    }
+
+    function applyUserUiState() {
+      const loggedIn = !!currentUser;
+      const isSuper = loggedIn && currentUser.role === "superadmin";
+      document.body.classList.toggle("is-superadmin", isSuper);
+      document.getElementById("headerAccountBar").style.display = loggedIn ? "flex" : "none";
+      if (!loggedIn) {
+        document.getElementById("authOverlay").classList.add("open");
+        return;
+      }
+      document.getElementById("authOverlay").classList.remove("open");
+      const bal = Number(currentUser.balance_cny || 0);
+      document.getElementById("headerBalanceText").textContent = fmtCost(bal);
+      const pill = document.getElementById("headerBalancePill");
+      pill.classList.toggle("low", bal <= 0);
+      document.getElementById("headerUserBadge").textContent =
+        `${currentUser.display_name || currentUser.username} · ${isSuper ? "超管" : "用户"}`;
+
+      const lowBanner = document.getElementById("studioLowBalanceBanner");
+      const lowVal = document.getElementById("studioLowBalVal");
+      const isLow = bal <= 0 && Number(currentUser.discount_rate ?? 1.0) > 0;
+      if (lowBanner && lowVal) {
+        lowVal.textContent = fmtCost(bal);
+        lowBanner.classList.toggle("show", isLow);
+      }
+      const sLowBanner = document.getElementById("swapLowBalanceBanner");
+      const sLowVal = document.getElementById("swapLowBalVal");
+      if (sLowBanner && sLowVal) {
+        sLowVal.textContent = fmtCost(bal);
+        sLowBanner.classList.toggle("show", isLow);
+      }
+      updateStudioCostEstimate();
+      updateSwapCostEstimate();
+    }
+
+    async function refreshAuthState() {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (!res.ok) {
+          currentUser = null;
+          applyUserUiState();
+          return false;
+        }
+        const data = await res.json();
+        currentUser = data.user || null;
+        alipayStatus = data.alipay_status || alipayStatus;
+        applyUserUiState();
+        return !!currentUser;
+      } catch (e) {
+        currentUser = null;
+        applyUserUiState();
+        return false;
+      }
+    }
+
+    function setAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("authTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authTabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("authDisplayNameWrap").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authConfirmPasswordWrap").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = mode === "register" ? "注册并登录" : "登录工作台";
+      document.getElementById("authErrorBox").style.display = "none";
+    }
+
+    function clearWorkspaceState() {
+      currentTaskId = null;
+      currentResult = null;
+      historyRuns = [];
+      selectedHistory = null;
+      lastUsageData = null;
+      walletData = null;
+      adminUsersCache = [];
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (checkoutPollTimer) { clearInterval(checkoutPollTimer); checkoutPollTimer = null; }
+
+      const rs = document.getElementById("resultSection");
+      if (rs) rs.style.display = "none";
+      const rg = document.getElementById("resultGallery");
+      if (rg) rg.innerHTML = "";
+      const lb = document.getElementById("logBox");
+      if (lb) lb.textContent = "等待任务启动...";
+      const pill = document.getElementById("taskStatusPill");
+      if (pill) { pill.className = "badge-sage"; pill.textContent = "空闲等待中"; }
+      const meta = document.getElementById("taskMetaText");
+      if (meta) meta.textContent = "选择锚点组与穿搭灵感，一键生成小绿书组图";
+      const hgrid = document.getElementById("historyWaterfallGrid");
+      if (hgrid) hgrid.innerHTML = "";
+      const hdp = document.getElementById("historyDetailPanel");
+      if (hdp) hdp.classList.remove("open");
+      const uf = document.getElementById("usageUserFilter");
+      if (uf) uf.innerHTML = '<option value="">全站所有用户</option>';
+      const stmtBody = document.getElementById("statementTableBody");
+      if (stmtBody) stmtBody.innerHTML = "";
+      const est = document.getElementById("studioCostEstimate");
+      if (est) est.innerHTML = `<span>预计本次费用：请先登录</span><span class="mono" style="font-weight:600;color:var(--ink);">-</span>`;
+      currentSwapResult = null;
+      const srs = document.getElementById("swapResultSection");
+      if (srs) srs.style.display = "none";
+      const srg = document.getElementById("swapResultGallery");
+      if (srg) srg.innerHTML = "";
+      const slb = document.getElementById("swapLogBox");
+      if (slb) slb.textContent = "等待换背景任务启动...";
+      const sp = document.getElementById("swapSubjectFiles");
+      if (sp) sp.value = "";
+      const sb = document.getElementById("swapBgFile");
+      if (sb) sb.value = "";
+      const so = document.getElementById("swapOutfitFile");
+      if (so) so.value = "";
+      const sop = document.getElementById("swapOutfitPrompt");
+      if (sop) sop.value = "";
+      const spp = document.getElementById("swapSubjectPreview");
+      if (spp) spp.innerHTML = "";
+      const sbp = document.getElementById("swapBgPreview");
+      if (sbp) sbp.innerHTML = "";
+      const sopv = document.getElementById("swapOutfitPreview");
+      if (sopv) sopv.innerHTML = "";
+      setSwapMode("bg_only");
+      const authU = document.getElementById("authUsername");
+      const authD = document.getElementById("authDisplayName");
+      const authP = document.getElementById("authPassword");
+      const authCP = document.getElementById("authConfirmPassword");
+      if (authU) authU.value = "";
+      if (authD) authD.value = "";
+      if (authP) authP.value = "";
+      if (authCP) authCP.value = "";
+      setAuthTab("login");
+      switchTab("studio", document.querySelector(".tab-btn"));
+    }
+
+    async function submitAuth(ev) {
+      ev.preventDefault();
+      const errBox = document.getElementById("authErrorBox");
+      errBox.style.display = "none";
+      const username = document.getElementById("authUsername").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const confirmPwd = document.getElementById("authConfirmPassword")?.value || "";
+      const display_name = document.getElementById("authDisplayName").value.trim();
+
+      if (authMode === "register" && password !== confirmPwd) {
+        errBox.textContent = "两次输入的密码不一致，请重新检查";
+        errBox.style.display = "block";
+        return;
+      }
+
+      const url = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+      const payload = authMode === "register"
+        ? { username, password, display_name }
+        : { username, password };
+
+      try {
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          errBox.textContent = data.detail || "操作失败";
+          errBox.style.display = "block";
+          return;
+        }
+        clearWorkspaceState();
+        currentUser = data.user;
+        alipayStatus = data.alipay_status || alipayStatus;
+        document.getElementById("authPassword").value = "";
+        if (document.getElementById("authConfirmPassword")) {
+          document.getElementById("authConfirmPassword").value = "";
+        }
+        applyUserUiState();
+        showToast(`欢迎回来，${currentUser.display_name || currentUser.username}`);
+        await initLoggedInWorkspace();
+      } catch (e) {
+        errBox.textContent = e.message || "网络异常";
+        errBox.style.display = "block";
+      }
+    }
+
+    async function logout() {
+      await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+      currentUser = null;
+      clearWorkspaceState();
+      applyUserUiState();
+    }
+
+    function goWalletRecharge() {
+      switchTab("usage", document.getElementById("navUsageBtn"));
+      loadWallet();
+      loadStatement();
+      loadPricing();
+      loadModels();
+      loadUsage();
+    }
+
+    async function openAccountModal() {
+      if (!currentUser) return;
+      document.getElementById("acctMetaText").textContent =
+        `用户名：${currentUser.username} · 角色：${currentUser.role === "superadmin" ? "超级管理员" : "普通用户"} · 上次登录：${currentUser.last_login_at || "-"}`;
+      document.getElementById("acctDisplayNameInput").value = currentUser.display_name || currentUser.username || "";
+      const rate = Number(currentUser.discount_rate ?? 1.0);
+      document.getElementById("acctBillingRateHint").textContent =
+        `当前账户独立计费倍率：${rate}x（${rate === 0 ? "内部免费号" : rate < 1 ? (rate * 10).toFixed(1) + "折优惠" : "标准计费"}）`;
+      document.getElementById("acctOldPwd").value = "";
+      document.getElementById("acctNewPwd").value = "";
+      document.getElementById("acctConfirmPwd").value = "";
+      document.getElementById("accountModal").classList.add("open");
+      await loadMySessions();
+    }
+
+    function closeAccountModal() {
+      document.getElementById("accountModal").classList.remove("open");
+    }
+
+    async function saveMyProfile() {
+      const display_name = document.getElementById("acctDisplayNameInput").value.trim();
+      if (!display_name) { alert("请输入昵称"); return; }
+      try {
+        const res = await api("/api/auth/profile", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ display_name }),
+        });
+        currentUser = res.user;
+        applyUserUiState();
+        showToast("个人昵称已更新");
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function submitChangePassword() {
+      const old_password = document.getElementById("acctOldPwd").value;
+      const new_password = document.getElementById("acctNewPwd").value;
+      const confirm = document.getElementById("acctConfirmPwd").value;
+      if (!old_password || !new_password) { alert("请填写原密码与新密码"); return; }
+      if (new_password !== confirm) { alert("两次输入的新密码不一致"); return; }
+      try {
+        await api("/api/auth/change-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ old_password, new_password }),
+        });
+        document.getElementById("acctOldPwd").value = "";
+        document.getElementById("acctNewPwd").value = "";
+        document.getElementById("acctConfirmPwd").value = "";
+        showToast("登录密码修改成功");
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function loadMySessions() {
+      try {
+        const d = await api("/api/auth/sessions");
+        const list = d.sessions || [];
+        const tbody = document.getElementById("acctSessionsBody");
+        if (!tbody) return;
+        tbody.innerHTML = list.map(s => `
+          <tr>
+            <td class="mono" style="font-size:11.5px;">${escapeHtml(s.token_preview)}</td>
+            <td class="num-cell muted" style="font-size:11px;">${escapeHtml((s.created_at || "").replace("T", " "))}</td>
+            <td class="num-cell muted" style="font-size:11px;">${escapeHtml((s.expires_at || "").replace("T", " "))}</td>
+            <td>${s.is_current ? '<span class="badge-sage">当前设备</span>' : '<span class="badge-champagne">其他设备</span>'}</td>
+          </tr>`).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function logoutOtherSessions() {
+      try {
+        const res = await api("/api/auth/logout-others", { method: "POST" });
+        showToast(`已下线 ${res.removed || 0} 个其他设备会话`);
+        await loadMySessions();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1204,6 +2670,28 @@
         label.textContent = "场景与穿搭灵感（留空则自动从该组穿搭池挑选且不撞衫）";
         input.placeholder = "例如：深咖色双排扣收腰西装短裙 + 透肉黑丝 + 尖头高跟鞋，站在现代公寓穿衣镜前";
       }
+      updateStudioCostEstimate();
+    }
+
+    function updateStudioCostEstimate() {
+      const box = document.getElementById("studioCostEstimate");
+      if (!box) return;
+      const imgId = document.getElementById("studioImageModel")?.value || modelCatalog.default_image_model || "";
+      const llmId = document.getElementById("studioLlmModel")?.value || modelCatalog.default_llm_model || "";
+      const count = Math.max(1, Number(document.getElementById("imageCount")?.value || 4));
+      const enableQa = document.getElementById("enableQa")?.checked !== false;
+      const imgMeta = (modelCatalog.image_models || []).find(m => m.id === imgId) || {};
+      const llmMeta = (modelCatalog.llm_models || []).find(m => m.id === llmId) || {};
+      const perImg = Number(imgMeta.price_per_image_cny ?? 0.20);
+      const llmEst = (currentMode === "daily" ? 0.004 : 0) + (enableQa ? count * 0.003 : 0);
+      const llmScale = Number(llmMeta.price_per_1k_input_cny ?? 0.0008) / 0.0008;
+      const rate = Number(currentUser?.discount_rate ?? 1.0);
+      const estTotal = (count * perImg + llmEst * Math.max(0.2, llmScale)) * rate;
+      const bal = Number(currentUser?.balance_cny || 0);
+      const rateBadge = rate !== 1.0 ? `（含${rate === 0 ? "免单" : (rate * 10).toFixed(1) + "折"}）` : "";
+      box.innerHTML =
+        `<span>预计本次耗时约 ${count * 12}~${count * 20}s · 预估费用${rateBadge}</span>` +
+        `<span class="mono" style="font-weight:700;color:${bal < estTotal ? "#B91C1C" : "#166534"};">约 ${fmtCost(estTotal)} / 当前余额 ${fmtCost(bal)}</span>`;
     }
 
     function openLightbox(url) {
@@ -1215,7 +2703,16 @@
     async function api(url, opts = {}) {
       const resp = await fetch(url, opts);
       const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(data.detail || "请求失败 (" + resp.status + ")");
+      if (resp.status === 401) {
+        currentUser = null;
+        applyUserUiState();
+        throw new Error(data.detail || "登录状态已失效，请重新登录");
+      }
+      if (!resp.ok) {
+        const err = new Error(data.detail || "请求失败 (" + resp.status + ")");
+        err.status = resp.status;
+        throw err;
+      }
       return data;
     }
 
@@ -1534,11 +3031,14 @@
       } catch (e) {
         document.getElementById("rebuildAnchorsBtn").disabled = false;
         alert(e.message);
+        if (e.status === 402) goWalletRecharge();
       }
     }
 
     async function startGenerate() {
       const btn = document.getElementById("runBtn");
+      const imgModel = document.getElementById("studioImageModel")?.value || "";
+      const llmModel = document.getElementById("studioLlmModel")?.value || "";
       const payload = {
         anchor_group: document.getElementById("studioGroupSelect").value,
         mode: currentMode,
@@ -1549,6 +3049,8 @@
         enable_qa: document.getElementById("enableQa").checked,
         add_grain: document.getElementById("addGrain").checked,
         publish_wechat: document.getElementById("publishWechat").checked,
+        image_model: imgModel,
+        llm_model: llmModel,
       };
       try {
         btn.disabled = true;
@@ -1563,6 +3065,7 @@
       } catch (e) {
         btn.disabled = false;
         alert(e.message);
+        if (e.status === 402) goWalletRecharge();
       }
     }
 
@@ -1573,6 +3076,13 @@
       document.getElementById("resultTitle").textContent = res.title || "本次生成结果";
       document.getElementById("resultGroupTag").textContent = res.anchor_group_name || "小绿书图文全案";
       document.getElementById("resultCountTag").textContent = `${(res.images || []).length} 张成片 · 3:4 竖版`;
+      const usageTag = document.getElementById("resultUsageTag");
+      if (res.usage && (res.usage.total_tokens || res.usage.images_generated || res.usage.calls)) {
+        usageTag.style.display = "inline-flex";
+        usageTag.textContent = `本次消耗 ${fmtNum(res.usage.total_tokens)} tokens · 约 ${fmtCost(res.usage.estimated_cost_cny)}`;
+      } else {
+        usageTag.style.display = "none";
+      }
       document.getElementById("resultPath").textContent = res.output_dir || "-";
       document.getElementById("resultCaption").textContent =
         `${res.caption || ""}\n\n锁定穿搭：${res.outfit || ""}` +
@@ -1606,6 +3116,236 @@
       }).join("");
     }
 
+    let currentSwapMode = "bg_only";
+
+    function setSwapMode(mode) {
+      currentSwapMode = mode || "bg_only";
+      document.getElementById("swapModeBg")?.classList.toggle("active", currentSwapMode === "bg_only");
+      document.getElementById("swapModeOutfit")?.classList.toggle("active", currentSwapMode === "outfit_only");
+      document.getElementById("swapModeBoth")?.classList.toggle("active", currentSwapMode === "both");
+
+      const outfitBlk = document.getElementById("swapOutfitBlock");
+      const bgBlk = document.getElementById("swapBgBlock");
+      const cleanRow = document.getElementById("swapExtractCleanBgRow");
+      const bgLabel = document.getElementById("swapBgLabel");
+      const hint = document.getElementById("swapModeHint");
+      const runBtn = document.getElementById("swapRunBtn");
+
+      if (currentSwapMode === "bg_only") {
+        if (outfitBlk) outfitBlk.style.display = "none";
+        if (bgBlk) bgBlk.style.display = "block";
+        if (cleanRow) cleanRow.style.display = "flex";
+        if (bgLabel) bgLabel.textContent = "2. 上传目标新背景图（1 张）";
+        if (hint) hint.textContent = "保留源人物照的穿搭、身材与姿态，替换为目标背景图中的新环境，自动裁剪黑边、统一色温并补全地面影子。";
+        if (runBtn) runBtn.textContent = "🪄 开始批量换背景融合";
+      } else if (currentSwapMode === "outfit_only") {
+        if (outfitBlk) outfitBlk.style.display = "block";
+        if (bgBlk) bgBlk.style.display = "none";
+        if (cleanRow) cleanRow.style.display = "none";
+        if (hint) hint.textContent = "严格锁定源人物的身份、动作姿势与原图场景不变，仅换上新的目标穿搭（支持上传穿搭参考图或输入文字描述）。";
+        if (runBtn) runBtn.textContent = "👗 开始人不变 · 批量换穿搭";
+      } else {
+        if (outfitBlk) outfitBlk.style.display = "block";
+        if (bgBlk) bgBlk.style.display = "block";
+        if (cleanRow) cleanRow.style.display = "flex";
+        if (bgLabel) bgLabel.textContent = "3. 上传目标新背景图（1 张）";
+        if (hint) hint.textContent = "三要素同步重塑：保留源人物身材姿态，换穿新目标穿搭，并无缝融入目标新背景环境。";
+        if (runBtn) runBtn.textContent = "✨ 开始换穿搭 + 换背景融合";
+      }
+      updateSwapCostEstimate();
+    }
+
+    function pickSwapOutfitPreset(text) {
+      const el = document.getElementById("swapOutfitPrompt");
+      if (el) el.value = text;
+    }
+
+    function _revokeSwapUrls() {
+      (swapObjectUrls || []).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+      swapObjectUrls = [];
+    }
+
+    function onSwapSubjectsSelected() {
+      const files = Array.from(document.getElementById("swapSubjectFiles")?.files || []);
+      const box = document.getElementById("swapSubjectPreview");
+      if (box) {
+        box.innerHTML = files.slice(0, 8).map((f, i) => {
+          const url = URL.createObjectURL(f);
+          swapObjectUrls.push(url);
+          return `
+            <div class="mini-anchor-item" onclick="openLightbox('${url}')">
+              <img src="${url}" alt="人物${i + 1}" />
+              <span>人物 ${i + 1}</span>
+            </div>`;
+        }).join("");
+      }
+      updateSwapCostEstimate();
+    }
+
+    function onSwapOutfitSelected() {
+      const f = document.getElementById("swapOutfitFile")?.files?.[0];
+      const box = document.getElementById("swapOutfitPreview");
+      if (!box) return;
+      if (!f) {
+        box.innerHTML = "";
+        return;
+      }
+      const url = URL.createObjectURL(f);
+      swapObjectUrls.push(url);
+      box.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--hairline);border-radius:10px;background:var(--surface-bright);">
+          <img src="${url}" onclick="openLightbox('${url}')" style="width:48px;height:64px;object-fit:cover;border-radius:6px;cursor:pointer;" />
+          <div style="min-width:0;">
+            <div style="font-size:12px;font-weight:600;">${escapeHtml(f.name)}</div>
+            <div class="muted" style="font-size:11px;">将提取此图中的完整穿搭单品穿到源人物身上</div>
+          </div>
+        </div>`;
+    }
+
+    function onSwapBgSelected() {
+      const f = document.getElementById("swapBgFile")?.files?.[0];
+      const box = document.getElementById("swapBgPreview");
+      if (box) {
+        if (!f) {
+          box.innerHTML = "";
+        } else {
+          const url = URL.createObjectURL(f);
+          swapObjectUrls.push(url);
+          box.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--hairline);border-radius:10px;background:var(--canvas);">
+              <img src="${url}" onclick="openLightbox('${url}')" style="width:52px;height:68px;object-fit:cover;border-radius:6px;cursor:pointer;" />
+              <div style="min-width:0;">
+                <div style="font-size:12px;font-weight:600;">${escapeHtml(f.name)}</div>
+                <div class="muted" style="font-size:11px;">将先自动去黑边/水印并锁定一致新场景</div>
+              </div>
+            </div>`;
+        }
+      }
+      updateSwapCostEstimate();
+    }
+
+    function updateSwapCostEstimate() {
+      const box = document.getElementById("swapCostEstimate");
+      if (!box) return;
+      const subjCount = Math.min(8, (document.getElementById("swapSubjectFiles")?.files || []).length);
+      const needsBg = currentSwapMode === "bg_only" || currentSwapMode === "both";
+      const extractBg = needsBg && (document.getElementById("swapExtractCleanBg")?.checked !== false);
+      const enableQa = document.getElementById("swapEnableQa")?.checked !== false;
+      const imgId = document.getElementById("swapImageModel")?.value || modelCatalog.default_image_model || "";
+      const imgMeta = (modelCatalog.image_models || []).find(m => m.id === imgId) || {};
+      const perImg = Number(imgMeta.price_per_image_cny ?? 0.20);
+      const totalCalls = Math.max(1, subjCount || 1) + (extractBg ? 1 : 0);
+      const rate = Number(currentUser?.discount_rate ?? 1.0);
+      const est = (totalCalls * perImg + (enableQa ? (subjCount || 1) * 0.004 : 0)) * rate;
+      const bal = Number(currentUser?.balance_cny || 0);
+      const tip = subjCount ? `将生成 ${totalCalls} 次（${extractBg ? "1 净背景 + " : ""}${subjCount} 融合）` : "上传图片后自动计算";
+      box.innerHTML =
+        `<span>${tip}</span>` +
+        `<span class="mono" style="font-weight:700;color:${bal < est ? "#B91C1C" : "#166534"};">约 ${fmtCost(est)} / 余额 ${fmtCost(bal)}</span>`;
+    }
+
+    async function startSceneSwap() {
+      const subjFiles = Array.from(document.getElementById("swapSubjectFiles")?.files || []);
+      const bgFile = document.getElementById("swapBgFile")?.files?.[0];
+      const outfitFile = document.getElementById("swapOutfitFile")?.files?.[0];
+      const outfitPrompt = (document.getElementById("swapOutfitPrompt")?.value || "").trim();
+
+      if (!subjFiles.length) { alert("请至少上传 1 张源人物原图！"); return; }
+      if ((currentSwapMode === "bg_only" || currentSwapMode === "both") && !bgFile) {
+        alert("当前模式需要上传 1 张目标新背景图！");
+        return;
+      }
+      if ((currentSwapMode === "outfit_only" || currentSwapMode === "both") && !outfitFile && !outfitPrompt) {
+        alert("当前模式请至少上传穿搭参考图或填写目标穿搭文字描述！");
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append("swap_mode", currentSwapMode);
+      subjFiles.slice(0, 8).forEach(f => fd.append("subjects", f));
+      if (bgFile && (currentSwapMode === "bg_only" || currentSwapMode === "both")) {
+        fd.append("background", bgFile);
+      }
+      if (outfitFile && (currentSwapMode === "outfit_only" || currentSwapMode === "both")) {
+        fd.append("outfit", outfitFile);
+      }
+      fd.append("outfit_prompt", outfitPrompt);
+      fd.append("extract_clean_bg", document.getElementById("swapExtractCleanBg").checked ? "true" : "false");
+      fd.append("remove_stickers", document.getElementById("swapRemoveStickers").checked ? "true" : "false");
+      fd.append("enable_qa", document.getElementById("swapEnableQa").checked ? "true" : "false");
+      fd.append("add_grain", document.getElementById("swapAddGrain").checked ? "true" : "false");
+      fd.append("extra_instruction", document.getElementById("swapExtraPrompt").value || "");
+      fd.append("image_model", document.getElementById("swapImageModel")?.value || "");
+      fd.append("llm_model", document.getElementById("swapLlmModel")?.value || "");
+
+      const btn = document.getElementById("swapRunBtn");
+      try {
+        btn.disabled = true;
+        const res = await api("/api/scene-swap", { method: "POST", body: fd });
+        currentTaskId = res.task_id;
+        startPollingTask(currentTaskId);
+      } catch (e) {
+        btn.disabled = false;
+        alert(e.message);
+        if (e.status === 402) goWalletRecharge();
+      }
+    }
+
+    function renderSwapResult(res) {
+      if (!res) return;
+      currentSwapResult = res;
+      document.getElementById("swapResultSection").style.display = "block";
+      document.getElementById("swapResultPath").textContent = res.output_dir || "-";
+      const mBadge = document.getElementById("swapResultModeBadge");
+      if (mBadge) {
+        if (res.mode_label) {
+          mBadge.style.display = "inline-flex";
+          mBadge.textContent = res.mode_label;
+        } else {
+          mBadge.style.display = "none";
+        }
+      }
+      const uTag = document.getElementById("swapResultUsageTag");
+      if (res.usage && (res.usage.total_tokens || res.usage.images_generated || res.usage.calls)) {
+        uTag.style.display = "inline-flex";
+        uTag.textContent = `消耗 ${fmtNum(res.usage.total_tokens)} tokens · 约 ${fmtCost(res.usage.estimated_cost_cny)}`;
+      } else {
+        uTag.style.display = "none";
+      }
+
+      const bgCard = document.getElementById("swapCleanBgCard");
+      if (res.clean_background?.url) {
+        bgCard.style.display = "block";
+        document.getElementById("swapCleanBgImg").src = res.clean_background.url;
+      } else {
+        bgCard.style.display = "none";
+      }
+
+      const qaByFile = {};
+      (res.qa_reports || []).forEach(item => { qaByFile[item.file] = item; });
+      document.getElementById("swapResultGallery").innerHTML = (res.images || []).map((img, i) => {
+        const qaEntry = qaByFile[img.name] || {};
+        const qa = qaEntry.qa || {};
+        const badge = qa.score
+          ? `总 ${qa.score}/10 · 人 ${qa.subject_score ?? "-"} · 搭 ${qa.outfit_score ?? "-"} · 景 ${qa.background_score ?? "-"} · 真 ${qa.realism_score ?? "-"}`
+          : "已融合";
+        return `
+          <article class="look-card">
+            <div class="look-media" onclick="openLightbox('${escapeHtml(img.url)}')">
+              <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.name)}" />
+              <div class="qa-float"><span class="qa-pill-dark">${escapeHtml(badge)}</span></div>
+            </div>
+            <div class="look-footer">
+              <div class="look-footer-top">
+                <span>Result ${String(i + 1).padStart(2, "0")}</span>
+                <span class="muted mono" style="font-size:11px;">${escapeHtml(img.name)}</span>
+              </div>
+              <div class="muted" style="font-size:11.5px;">${escapeHtml(qa.summary || qaEntry.role || "")}</div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
     function startPollingTask(taskId) {
       if (pollTimer) clearInterval(pollTimer);
       const poll = async () => {
@@ -1613,15 +3353,16 @@
           const data = await api("/api/tasks/" + taskId);
           const task = data.task;
           if (!task) return;
-          const pill = document.getElementById("taskStatusPill");
-          const meta = document.getElementById("taskMetaText");
+          const isSwap = task.kind === "scene_swap";
+          const pill = document.getElementById(isSwap ? "swapStatusPill" : "taskStatusPill");
+          const meta = document.getElementById(isSwap ? "swapMetaText" : "taskMetaText");
           if (task.status === "running") {
             pill.className = "badge-sage badge-running";
-            pill.textContent = "正在生成中...";
+            pill.textContent = isSwap ? "正在换背景融合..." : "正在生成中...";
             meta.textContent = "开始时间：" + (task.started_at || "");
           } else if (task.status === "succeeded") {
             pill.className = "badge-sage";
-            pill.textContent = "出图完成";
+            pill.textContent = isSwap ? "换背景完成" : "出图完成";
             meta.textContent = "完成时间：" + (task.finished_at || "");
           } else {
             pill.className = "badge-danger";
@@ -1629,7 +3370,7 @@
             meta.textContent = task.error || "";
           }
 
-          const logBox = document.getElementById("logBox");
+          const logBox = document.getElementById(isSwap ? "swapLogBox" : "logBox");
           logBox.textContent = (task.logs || []).join("\n") || "任务启动中...";
           logBox.scrollTop = logBox.scrollHeight;
 
@@ -1637,10 +3378,15 @@
             clearInterval(pollTimer);
             pollTimer = null;
             document.getElementById("runBtn").disabled = false;
+            if (document.getElementById("swapRunBtn")) document.getElementById("swapRunBtn").disabled = false;
             document.getElementById("rebuildAnchorsBtn").disabled = false;
+            await refreshAuthState();
             if (task.status === "succeeded" && (task.kind === "generate" || task.kind === "scheduled_daily") && task.result) {
               renderResult(task.result);
-              showToast("套图生成完成！");
+              showToast("套图生成完成，已从余额实时结算！");
+            } else if (task.status === "succeeded" && task.kind === "scene_swap" && task.result) {
+              renderSwapResult(task.result);
+              showToast("场景换背景融合完成，已同步保存至历史作品库！");
             } else if (task.status === "succeeded" && task.kind === "rebuild_anchors") {
               await loadGroups();
               showToast("该锚点组 4 张基准图已生成完成！");
@@ -1695,6 +3441,9 @@
         const cover = r.images[0] || {};
         const qa = cover.qa || {};
         const qaPill = qa.score ? `总分 ${qa.score}/10 · 脸 ${qa.identity_score ?? "-"}` : `${r.images.length} 张`;
+        const costPill = r.usage && Number(r.usage.estimated_cost_cny || 0) > 0
+          ? `<span class="qa-pill-dark">¥${Number(r.usage.estimated_cost_cny).toFixed(2)}</span>`
+          : "";
         return `
           <article class="look-card">
             <div class="look-media" onclick="openHistoryDetail('${escapeHtml(r.run_id)}')">
@@ -1702,18 +3451,19 @@
               <div class="qa-float">
                 <span class="qa-pill-dark">${escapeHtml(qaPill)}</span>
                 <span class="qa-pill-dark">${r.images.length} 张</span>
+                ${costPill}
               </div>
             </div>
             <div class="look-footer" style="gap:6px;">
               <div class="look-footer-top">
                 <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.title)}</span>
               </div>
-              <div class="muted" style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.outfit || "")}</div>
+              <div class="muted" style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.owner_username && currentUser?.role === "superadmin" ? "[" + escapeHtml(r.owner_username) + "] " : ""}${escapeHtml(r.outfit || "")}</div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;">
                 <span class="badge-champagne" style="max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(r.anchor_group_name || r.run_id)}</span>
                 <div style="display:flex;gap:4px;">
                   <button type="button" class="btn btn-secondary btn-sm" onclick="openHistoryDetail('${escapeHtml(r.run_id)}')">查看</button>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="openFolder('${escapeHtml(r.output_dir.replace(/\\/g, "\\\\"))}')">目录</button>
+                  <button type="button" class="btn btn-secondary btn-sm admin-only" onclick="openFolder('${escapeHtml(r.output_dir.replace(/\\/g, "\\\\"))}')">目录</button>
                 </div>
               </div>
             </div>
@@ -1764,13 +3514,1084 @@
       }
     }
 
+    async function loadModels(refresh = false) {
+      try {
+        const data = await api("/api/models" + (refresh ? "?refresh=true" : ""));
+        modelCatalog = data || { default_image_model: "", default_llm_model: "", image_models: [], llm_models: [] };
+        populateModelSelects();
+        updateStudioCostEstimate();
+        if (refresh) {
+          showToast(`已同步模型列表：${(modelCatalog.image_models || []).length} 个生图模型 / ${(modelCatalog.llm_models || []).length} 个文本多模态模型`);
+        }
+      } catch (e) {
+        if (refresh) alert(e.message);
+      }
+    }
+
+    function _renderModelOptions(items, defaultId, allowEmptyLabel) {
+      const opts = [];
+      if (allowEmptyLabel) {
+        opts.push(`<option value="">${escapeHtml(allowEmptyLabel)}</option>`);
+      }
+      const seen = new Set();
+      (items || []).forEach(m => {
+        if (!m || !m.id || seen.has(m.id)) return;
+        seen.add(m.id);
+        const isDef = m.id === defaultId;
+        const label = m.label && m.label !== m.id ? `${m.label} (${m.id})` : m.id;
+        const suffix = isDef ? " [默认]" : (m.price_note ? ` · ${m.price_note}` : "");
+        opts.push(`<option value="${escapeHtml(m.id)}">${escapeHtml(label + suffix)}</option>`);
+      });
+      if (defaultId && !seen.has(defaultId)) {
+        opts.push(`<option value="${escapeHtml(defaultId)}">${escapeHtml(defaultId)} [默认]</option>`);
+      }
+      return opts.join("");
+    }
+
+    function populateModelSelects() {
+      const defImg = modelCatalog.default_image_model || "";
+      const defLlm = modelCatalog.default_llm_model || "";
+      const imgItems = modelCatalog.image_models || [];
+      const llmItems = modelCatalog.llm_models || [];
+
+      const studioImg = document.getElementById("studioImageModel");
+      const studioLlm = document.getElementById("studioLlmModel");
+      if (studioImg) {
+        const prev = studioImg.value;
+        studioImg.innerHTML = _renderModelOptions(imgItems, defImg, `跟随默认 (${defImg || "未配置"})`);
+        studioImg.value = prev || "";
+      }
+      if (studioLlm) {
+        const prev = studioLlm.value;
+        studioLlm.innerHTML = _renderModelOptions(llmItems, defLlm, `跟随默认 (${defLlm || "未配置"})`);
+        studioLlm.value = prev || "";
+      }
+
+      const schedImg = document.getElementById("schedImageModel");
+      const schedLlm = document.getElementById("schedLlmModel");
+      if (schedImg) {
+        const prev = schedImg.value;
+        schedImg.innerHTML = _renderModelOptions(imgItems, defImg, `跟随默认 (${defImg || "未配置"})`);
+        schedImg.value = prev || "";
+      }
+      if (schedLlm) {
+        const prev = schedLlm.value;
+        schedLlm.innerHTML = _renderModelOptions(llmItems, defLlm, `跟随默认 (${defLlm || "未配置"})`);
+        schedLlm.value = prev || "";
+      }
+
+      const cfgImgPreset = document.getElementById("cfgImageModelPreset");
+      const cfgLlmPreset = document.getElementById("cfgLlmModelPreset");
+      if (cfgImgPreset) {
+        cfgImgPreset.innerHTML = _renderModelOptions(imgItems, defImg, "选择生图模型快捷填入...");
+        cfgImgPreset.value = document.getElementById("cfgImageModel")?.value || defImg;
+      }
+      if (cfgLlmPreset) {
+        cfgLlmPreset.innerHTML = _renderModelOptions(llmItems, defLlm, "选择文案/质检模型快捷填入...");
+        cfgLlmPreset.value = document.getElementById("cfgLlmModel")?.value || defLlm;
+      }
+
+      const swapImg = document.getElementById("swapImageModel");
+      const swapLlm = document.getElementById("swapLlmModel");
+      if (swapImg) {
+        const prev = swapImg.value;
+        swapImg.innerHTML = _renderModelOptions(imgItems, defImg, `跟随默认 (${defImg || "未配置"})`);
+        swapImg.value = prev || "";
+      }
+      if (swapLlm) {
+        const prev = swapLlm.value;
+        swapLlm.innerHTML = _renderModelOptions(llmItems, defLlm, `跟随默认 (${defLlm || "未配置"})`);
+        swapLlm.value = prev || "";
+      }
+      updateSwapCostEstimate();
+    }
+
+    function setUsageRange(rangeType) {
+      usageRangeType = rangeType;
+      ["all", "today", "day", "month"].forEach(r => {
+        const id = "range" + r.charAt(0).toUpperCase() + r.slice(1);
+        document.getElementById(id)?.classList.toggle("active", r === rangeType);
+      });
+      const dateInput = document.getElementById("usageDateInput");
+      const monthInput = document.getElementById("usageMonthInput");
+      if (dateInput) {
+        dateInput.style.display = rangeType === "day" ? "block" : "none";
+        if (rangeType === "day" && !dateInput.value) {
+          dateInput.value = new Date().toISOString().slice(0, 10);
+        }
+      }
+      if (monthInput) {
+        monthInput.style.display = rangeType === "month" ? "block" : "none";
+        if (rangeType === "month" && !monthInput.value) {
+          monthInput.value = new Date().toISOString().slice(0, 7);
+        }
+      }
+      loadUsage();
+    }
+
+    function setTrendMode(mode) {
+      usageTrendMode = mode;
+      document.getElementById("trendBtnDaily")?.classList.toggle("active", mode === "daily");
+      document.getElementById("trendBtnMonthly")?.classList.toggle("active", mode === "monthly");
+      renderTrendChart();
+    }
+
+    function setUsageDetailMode(mode) {
+      usageDetailMode = mode;
+      document.getElementById("detailBtnRun")?.classList.toggle("active", mode === "run");
+      document.getElementById("detailBtnCall")?.classList.toggle("active", mode === "call");
+      renderUsageDetailTable();
+    }
+
+    async function loadUsage() {
+      const params = new URLSearchParams();
+      params.set("range_type", usageRangeType || "all");
+      const modelVal = document.getElementById("usageModelFilter")?.value || "";
+      if (modelVal) params.set("model", modelVal);
+      const userFilterEl = document.getElementById("usageUserFilter");
+      if (currentUser?.role === "superadmin" && userFilterEl && userFilterEl.value) {
+        params.set("user_id", userFilterEl.value);
+      }
+      if (usageRangeType === "day") {
+        const d = document.getElementById("usageDateInput")?.value;
+        if (d) params.set("date", d);
+      } else if (usageRangeType === "month") {
+        const m = document.getElementById("usageMonthInput")?.value;
+        if (m) params.set("month", m);
+      }
+      try {
+        const data = await api("/api/usage?" + params.toString());
+        lastUsageData = data;
+        renderUsageDashboard(data);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function renderUsageDashboard(data) {
+      if (!data) return;
+      const t = data.totals || {};
+      const td = data.today_totals || {};
+      const mo = data.month_totals || {};
+
+      document.getElementById("kpiImages").textContent = fmtNum(t.images_generated);
+      document.getElementById("kpiImagesSub").textContent = `今日 ${fmtNum(td.images_generated)} 张 · 本月 ${fmtNum(mo.images_generated)} 张`;
+
+      document.getElementById("kpiTokens").textContent = fmtNum(t.total_tokens);
+      document.getElementById("kpiTokensSub").textContent = `输入 ${fmtNum(t.prompt_tokens)} · 输出 ${fmtNum(t.completion_tokens)}`;
+
+      document.getElementById("kpiCalls").textContent = fmtNum(t.calls);
+      document.getElementById("kpiCallsSub").textContent = `今日 ${fmtNum(td.calls)} 次 · 本月 ${fmtNum(mo.calls)} 次`;
+
+      document.getElementById("kpiCost").textContent = fmtCost(t.estimated_cost_cny);
+      document.getElementById("kpiCostSub").textContent = `今日 ${fmtCost(td.estimated_cost_cny)} · 本月 ${fmtCost(mo.estimated_cost_cny)}`;
+
+      // Sync model filter options without losing selection
+      const mf = document.getElementById("usageModelFilter");
+      if (mf) {
+        const prev = mf.value;
+        const models = data.available_models || [];
+        mf.innerHTML = '<option value="">全部模型</option>' +
+          models.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
+        mf.value = prev;
+      }
+
+      renderTrendChart();
+      renderUsageModelTable(data.by_model || []);
+      renderUsageDetailTable();
+    }
+
+    function renderTrendChart() {
+      const box = document.getElementById("usageTrendChart");
+      if (!box || !lastUsageData) return;
+      const items = usageTrendMode === "monthly"
+        ? (lastUsageData.monthly_trend || [])
+        : (lastUsageData.daily_trend || []);
+
+      if (!items.length) {
+        box.innerHTML = `<div class="empty-state" style="width:100%;padding:28px;">暂无趋势数据</div>`;
+        return;
+      }
+
+      const maxTokens = Math.max(1, ...items.map(x => Number(x.total_tokens || 0)));
+      const maxImgs = Math.max(1, ...items.map(x => Number(x.images_generated || 0)));
+      const useTokenScale = items.some(x => Number(x.total_tokens || 0) > 0);
+
+      box.innerHTML = items.map(x => {
+        const tok = Number(x.total_tokens || 0);
+        const imgs = Number(x.images_generated || 0);
+        const pct = useTokenScale
+          ? Math.round((tok / maxTokens) * 100)
+          : Math.round((imgs / maxImgs) * 100);
+        const isZero = tok === 0 && imgs === 0;
+        const topLabel = tok > 0
+          ? (tok >= 1000 ? (tok / 1000).toFixed(1) + "k" : String(tok))
+          : (imgs > 0 ? `${imgs}图` : "0");
+        const title = `${x.date || x.month || x.label}: ${fmtNum(tok)} tokens · ${imgs} 张 · ${x.calls || 0} 次调用 · 约 ${fmtCost(x.estimated_cost_cny)}`;
+        return `
+          <div class="trend-col" title="${escapeHtml(title)}">
+            <div class="trend-val">${escapeHtml(topLabel)}</div>
+            <div class="trend-bar-wrap">
+              <div class="trend-bar ${isZero ? "is-zero" : ""}" style="height:${isZero ? 3 : Math.max(6, pct)}%;"></div>
+            </div>
+            <div class="trend-label">${escapeHtml(x.label || "")}</div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderUsageModelTable(rows) {
+      const tbody = document.getElementById("usageModelTableBody");
+      const badge = document.getElementById("usageModelCountBadge");
+      if (badge) badge.textContent = `${rows.length} 个模型`;
+      if (!tbody) return;
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="muted" style="text-align:center;padding:24px;">当前筛选条件下暂无模型用量记录，生成图片或跑一次质检后即可在这里查看。</td></tr>`;
+        return;
+      }
+
+      const defImg = modelCatalog.default_image_model || "";
+      const defLlm = modelCatalog.default_llm_model || "";
+
+      tbody.innerHTML = rows.map(r => {
+        const isImg = r.model_type === "image";
+        const isDefault = (isImg && r.model === defImg) || (!isImg && r.model === defLlm);
+        const typeLabel = isImg ? `<span class="badge-champagne">生图</span>` : `<span class="badge-sage">文本/质检</span>`;
+        const actionHtml = isDefault
+          ? `<span class="badge-sage">当前默认</span>`
+          : `<button type="button" class="btn btn-secondary btn-sm" onclick="setDefaultModel('${escapeHtml(r.model_type)}', '${escapeHtml(r.model)}')">设为默认</button>`;
+        return `
+          <tr>
+            <td class="mono" style="font-size:12px;font-weight:600;">${escapeHtml(r.model)}</td>
+            <td>${typeLabel}</td>
+            <td class="num-cell">${fmtNum(r.calls)}</td>
+            <td class="num-cell">${fmtNum(r.images_generated)}</td>
+            <td class="num-cell">${fmtNum(r.prompt_tokens)}</td>
+            <td class="num-cell">${fmtNum(r.completion_tokens)}</td>
+            <td class="num-cell" style="font-weight:700;">${fmtNum(r.total_tokens)}</td>
+            <td class="num-cell">${fmtCost(r.estimated_cost_cny)}</td>
+            <td>${actionHtml}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function renderUsageDetailTable() {
+      const head = document.getElementById("usageDetailHead");
+      const body = document.getElementById("usageDetailBody");
+      if (!head || !body || !lastUsageData) return;
+
+      if (usageDetailMode === "run") {
+        head.innerHTML = `
+          <tr>
+            <th>时间</th>
+            <th>批次 ID / 用户与锚点组</th>
+            <th>使用模型</th>
+            <th>调用次数</th>
+            <th>生图数</th>
+            <th>总 Token</th>
+            <th>消费金额</th>
+          </tr>`;
+        const runs = lastUsageData.by_run || [];
+        if (!runs.length) {
+          body.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">暂无批次统计记录</td></tr>`;
+          return;
+        }
+        body.innerHTML = runs.map(r => `
+          <tr>
+            <td class="num-cell muted">${escapeHtml((r.timestamp || "").replace("T", " "))}</td>
+            <td>
+              <div class="mono" style="font-size:12px;font-weight:600;">${escapeHtml(r.run_id || "-")}</div>
+              <div class="muted" style="font-size:11px;">${r.username ? escapeHtml(r.username) + " · " : ""}${escapeHtml(r.anchor_group || "")}</div>
+            </td>
+            <td class="mono" style="font-size:11.5px;">${escapeHtml((r.models || []).join(" / "))}</td>
+            <td class="num-cell">${fmtNum(r.calls)}</td>
+            <td class="num-cell">${fmtNum(r.images_generated)}</td>
+            <td class="num-cell" style="font-weight:700;">${fmtNum(r.total_tokens)}</td>
+            <td class="num-cell">${fmtCost(r.estimated_cost_cny)}</td>
+          </tr>`).join("");
+      } else {
+        head.innerHTML = `
+          <tr>
+            <th>时间</th>
+            <th>动作类型 / 用户</th>
+            <th>模型 ID</th>
+            <th>生图数</th>
+            <th>输入 / 输出 Token</th>
+            <th>总 Token</th>
+            <th>扣费金额</th>
+          </tr>`;
+        const calls = lastUsageData.recent_calls || [];
+        if (!calls.length) {
+          body.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">暂无 API 调用记录</td></tr>`;
+          return;
+        }
+        body.innerHTML = calls.map(c => `
+          <tr>
+            <td class="num-cell muted">${escapeHtml((c.timestamp || "").replace("T", " "))}</td>
+            <td>
+              <span class="badge-champagne">${escapeHtml(c.action || c.model_type || "-")}</span>
+              ${c.username ? `<span class="muted" style="font-size:11px;margin-left:6px;">${escapeHtml(c.username)}</span>` : ""}
+              ${c.run_id ? `<span class="muted mono" style="font-size:11px;margin-left:6px;">${escapeHtml(c.run_id)}</span>` : ""}
+            </td>
+            <td class="mono" style="font-size:12px;">${escapeHtml(c.model)}</td>
+            <td class="num-cell">${fmtNum(c.images_generated)}</td>
+            <td class="num-cell">${fmtNum(c.prompt_tokens)} / ${fmtNum(c.completion_tokens)}</td>
+            <td class="num-cell" style="font-weight:700;">${fmtNum(c.total_tokens)}</td>
+            <td class="num-cell">${fmtCost(c.estimated_cost_cny)}</td>
+          </tr>`).join("");
+      }
+    }
+
+    // ================= 钱包与支付宝充值 =================
+
+    function pickRechargeAmount(amt, btn) {
+      document.getElementById("rechargeAmountInput").value = amt;
+      document.querySelectorAll(".amount-chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function setWalletLogMode(mode) {
+      walletLogMode = mode;
+      document.getElementById("walletTabOrders").classList.toggle("active", mode === "orders");
+      document.getElementById("walletTabTx").classList.toggle("active", mode === "tx");
+      renderWalletLogs();
+    }
+
+    async function loadWallet() {
+      try {
+        const data = await api("/api/wallet");
+        walletData = data;
+        if (data.user) {
+          currentUser = data.user;
+          applyUserUiState();
+        }
+        const st = data.alipay_status || alipayStatus;
+        alipayStatus = st;
+        const modeMap = {
+          mock_test: "本地测试收银台",
+          sandbox: "支付宝沙箱环境",
+          official: "官方支付宝即时到账",
+        };
+        document.getElementById("walletAlipayModeBadge").textContent = modeMap[st.mode] || st.mode;
+        document.getElementById("walletBalanceValue").textContent = fmtCost(data.user?.balance_cny);
+        document.getElementById("walletBalanceSummary").textContent =
+          `累计充值 ${fmtCost(data.user?.total_recharged_cny)} · 累计消费 ${fmtCost(data.user?.total_spent_cny)}`;
+        renderWalletLogs();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function renderWalletLogs() {
+      const head = document.getElementById("walletLogHead");
+      const body = document.getElementById("walletLogBody");
+      if (!head || !body || !walletData) return;
+
+      if (walletLogMode === "orders") {
+        head.innerHTML = `<tr><th>时间</th><th>订单号</th><th>金额</th><th>状态 / 操作</th></tr>`;
+        const orders = walletData.recharge_orders || [];
+        if (!orders.length) {
+          body.innerHTML = `<tr><td colspan="4" class="muted" style="text-align:center;padding:18px;">暂无充值订单</td></tr>`;
+          return;
+        }
+        body.innerHTML = orders.map(o => {
+          let stBadge = `<span class="badge-champagne">待支付</span>`;
+          if (o.status === "paid") stBadge = `<span class="badge-sage">已到账</span>`;
+          else if (o.status === "closed") stBadge = `<span class="badge-danger">已关闭</span>`;
+          const pendingOps = o.status === "pending"
+            ? `<div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;">
+                 <button type="button" class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:11px;" onclick="reopenPendingOrder('${escapeHtml(o.out_trade_no)}')">继续支付</button>
+                 <button type="button" class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:11px;" onclick="cancelRechargeOrder('${escapeHtml(o.out_trade_no)}')">取消</button>
+               </div>`
+            : "";
+          return `
+            <tr>
+              <td class="num-cell muted" style="font-size:11px;">${escapeHtml((o.created_at || "").replace("T", " "))}</td>
+              <td class="mono" style="font-size:11px;">${escapeHtml(o.out_trade_no)}</td>
+              <td class="num-cell" style="font-weight:700;">¥${Number(o.amount_cny || 0).toFixed(2)}</td>
+              <td>${stBadge}${pendingOps}</td>
+            </tr>`;
+        }).join("");
+      } else {
+        head.innerHTML = `<tr><th>时间</th><th>类型 / 摘要</th><th>变动</th><th>余额</th></tr>`;
+        const txs = walletData.transactions || [];
+        if (!txs.length) {
+          body.innerHTML = `<tr><td colspan="4" class="muted" style="text-align:center;padding:18px;">暂无余额流水</td></tr>`;
+          return;
+        }
+        body.innerHTML = txs.map(t => {
+          const amt = Number(t.amount_cny || 0);
+          const color = amt >= 0 ? "#166534" : "#B91C1C";
+          const sign = amt >= 0 ? "+" : "";
+          return `
+            <tr>
+              <td class="num-cell muted" style="font-size:11px;">${escapeHtml((t.created_at || "").replace("T", " "))}</td>
+              <td style="font-size:12px;">${escapeHtml(t.description || t.tx_type)}</td>
+              <td class="num-cell" style="color:${color};font-weight:700;">${sign}${fmtCost(amt)}</td>
+              <td class="num-cell">${fmtCost(t.balance_after_cny)}</td>
+            </tr>`;
+        }).join("");
+      }
+    }
+
+    function _buildStatementParams() {
+      const p = new URLSearchParams();
+      const txType = document.getElementById("stmtTypeFilter")?.value || "";
+      const startD = document.getElementById("stmtStartDate")?.value || "";
+      const endD = document.getElementById("stmtEndDate")?.value || "";
+      const kw = document.getElementById("stmtKeyword")?.value.trim() || "";
+      const uf = document.getElementById("usageUserFilter")?.value || "";
+      if (txType) p.set("tx_type", txType);
+      if (startD) p.set("start_date", startD);
+      if (endD) p.set("end_date", endD);
+      if (kw) p.set("keyword", kw);
+      if (currentUser?.role === "superadmin" && uf) p.set("user_id", uf);
+      return p;
+    }
+
+    async function loadStatement() {
+      try {
+        const data = await api("/api/wallet/statement?" + _buildStatementParams().toString());
+        const txs = data.transactions || [];
+        const s = data.summary || {};
+        const inEl = document.getElementById("stmtInBadge");
+        const outEl = document.getElementById("stmtOutBadge");
+        const cntEl = document.getElementById("stmtCountBadge");
+        if (inEl) inEl.textContent = `收入 +${fmtCost(s.total_in_cny)}`;
+        if (outEl) outEl.textContent = `支出 -${fmtCost(s.total_out_cny)}`;
+        if (cntEl) cntEl.textContent = `${fmtNum(s.count)} 条`;
+
+        const tbody = document.getElementById("statementTableBody");
+        if (!tbody) return;
+        if (!txs.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">当前筛选条件下暂无账单明细</td></tr>`;
+          return;
+        }
+        const typeBadges = {
+          recharge: `<span class="badge-sage">支付宝充值</span>`,
+          consume: `<span class="badge-champagne">模型扣费</span>`,
+          admin_adjust: `<span class="badge-info">管理员调账</span>`,
+        };
+        tbody.innerHTML = txs.map(t => {
+          const amt = Number(t.amount_cny || 0);
+          const color = amt >= 0 ? "#166534" : "#B91C1C";
+          const sign = amt >= 0 ? "+" : "";
+          return `
+            <tr>
+              <td class="num-cell muted" style="font-size:11.5px;">${escapeHtml((t.created_at || "").replace("T", " "))}</td>
+              <td class="admin-only">${escapeHtml(t.username || "-")}</td>
+              <td>${typeBadges[t.tx_type] || escapeHtml(t.tx_type)}</td>
+              <td class="mono muted" style="font-size:11.5px;">${escapeHtml(t.ref_id || "-")}</td>
+              <td style="font-size:12px;">${escapeHtml(t.description || "-")}</td>
+              <td class="num-cell" style="color:${color};font-weight:700;">${sign}${fmtCost(amt)}</td>
+              <td class="num-cell">${fmtCost(t.balance_after_cny)}</td>
+            </tr>`;
+        }).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function resetStatementFilters() {
+      document.getElementById("stmtTypeFilter").value = "";
+      document.getElementById("stmtStartDate").value = "";
+      document.getElementById("stmtEndDate").value = "";
+      document.getElementById("stmtKeyword").value = "";
+      loadStatement();
+    }
+
+    function exportStatementCsv() {
+      const q = _buildStatementParams().toString();
+      window.open("/api/wallet/statement/export" + (q ? "?" + q : ""), "_blank");
+    }
+
+    function reopenPendingOrder(outTradeNo) {
+      const o = (walletData?.recharge_orders || []).find(x => x.out_trade_no === outTradeNo);
+      if (!o) return;
+      activeRechargeOrderNo = o.out_trade_no;
+      document.getElementById("checkoutOrderNo").textContent = o.out_trade_no;
+      document.getElementById("checkoutAmount").textContent = `¥${Number(o.amount_cny).toFixed(2)}`;
+      if (o.channel === "alipay_sandbox_mock") {
+        document.getElementById("checkoutModeBadge").textContent = "本地模拟收银台";
+        document.getElementById("checkoutHintText").textContent =
+          "点击下方确认按钮即可模拟支付宝支付成功并实时入账。";
+        document.getElementById("checkoutMockConfirmBtn").style.display = "inline-flex";
+        document.getElementById("checkoutPollBtn").style.display = "none";
+      } else {
+        document.getElementById("checkoutModeBadge").textContent = "支付宝付款";
+        document.getElementById("checkoutHintText").textContent =
+          "请在新打开的支付宝收银台完成付款，完成后系统自动入账或点击刷新查询。";
+        document.getElementById("checkoutMockConfirmBtn").style.display = "none";
+        document.getElementById("checkoutPollBtn").style.display = "inline-flex";
+        if (o.pay_url && o.pay_url.startsWith("http")) {
+          window.open(o.pay_url, "_blank", "noopener");
+        }
+        startCheckoutPolling();
+      }
+      document.getElementById("alipayCheckoutModal").classList.add("open");
+    }
+
+    async function cancelRechargeOrder(outTradeNo) {
+      if (!confirm(`确定关闭待支付订单 ${outTradeNo} 吗？`)) return;
+      try {
+        await api(`/api/recharge/orders/${encodeURIComponent(outTradeNo)}/cancel`, { method: "POST" });
+        showToast("已关闭该充值订单");
+        await loadWallet();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function loadPricing() {
+      try {
+        const data = await api("/api/pricing");
+        const rows = data.models || [];
+        const tbody = document.getElementById("userPricingTableBody");
+        if (!tbody) return;
+        const modeLabel = { per_image: "按张计费", token: "按 Token 计费", hybrid: "混合计费" };
+        tbody.innerHTML = rows.map(m => `
+          <tr>
+            <td>
+              <div class="mono" style="font-size:12px;font-weight:600;">${escapeHtml(m.model_id)}</div>
+              <div class="muted" style="font-size:11px;">${escapeHtml(m.display_name)}</div>
+            </td>
+            <td>${m.model_type === "image" ? '<span class="badge-champagne">生图</span>' : '<span class="badge-sage">文本/质检</span>'}</td>
+            <td>${escapeHtml(modeLabel[m.billing_mode] || m.billing_mode)}</td>
+            <td class="num-cell">¥${Number(m.price_per_image_cny || 0).toFixed(4)}</td>
+            <td class="num-cell">¥${Number(m.price_per_1k_input_cny || 0).toFixed(4)}</td>
+            <td class="num-cell">¥${Number(m.price_per_1k_output_cny || 0).toFixed(4)}</td>
+          </tr>`).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function createRecharge() {
+      const amt = Number(document.getElementById("rechargeAmountInput").value || 0);
+      if (!amt || amt < 0.01) {
+        alert("请输入有效充值金额（最低 ¥0.01）");
+        return;
+      }
+      try {
+        const res = await api("/api/recharge/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount_cny: amt }),
+        });
+        activeRechargeOrderNo = res.order.out_trade_no;
+        document.getElementById("checkoutOrderNo").textContent = activeRechargeOrderNo;
+        document.getElementById("checkoutAmount").textContent = `¥${Number(res.order.amount_cny).toFixed(2)}`;
+
+        if (res.is_mock) {
+          document.getElementById("checkoutModeBadge").textContent = "本地模拟收银台";
+          document.getElementById("checkoutHintText").textContent =
+            "当前尚未配置真实支付宝商户密钥，已开启本地测试收银台。点击下方确认按钮即可模拟支付宝支付成功并实时入账。";
+          document.getElementById("checkoutMockConfirmBtn").style.display = "inline-flex";
+          document.getElementById("checkoutPollBtn").style.display = "none";
+        } else {
+          document.getElementById("checkoutModeBadge").textContent = res.mode === "sandbox" ? "支付宝沙箱" : "官方支付宝";
+          document.getElementById("checkoutHintText").textContent =
+            "已在新窗口打开支付宝收银台，请使用支付宝扫码或登录付款；付款完成后系统会自动回调入账，也可点击下方刷新查询状态。";
+          document.getElementById("checkoutMockConfirmBtn").style.display = "none";
+          document.getElementById("checkoutPollBtn").style.display = "inline-flex";
+          window.open(res.pay_url, "_blank", "noopener");
+          startCheckoutPolling();
+        }
+        document.getElementById("alipayCheckoutModal").classList.add("open");
+        loadWallet();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function confirmMockPay() {
+      if (!activeRechargeOrderNo) return;
+      try {
+        await api(`/api/recharge/mock-pay/${activeRechargeOrderNo}`, { method: "POST" });
+        closeCheckoutModal();
+        showToast("支付宝模拟充值成功，余额已实时到账！");
+        await Promise.all([refreshAuthState(), loadWallet(), loadStatement()]);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function startCheckoutPolling() {
+      if (checkoutPollTimer) clearInterval(checkoutPollTimer);
+      checkoutPollTimer = setInterval(() => pollActiveRechargeOrder(false), 3000);
+    }
+
+    async function pollActiveRechargeOrder(manual = false) {
+      if (!activeRechargeOrderNo) return;
+      try {
+        const res = await api(`/api/recharge/orders/${activeRechargeOrderNo}/status`);
+        if (res.order?.status === "paid") {
+          closeCheckoutModal();
+          showToast("支付宝付款已到账！");
+          await Promise.all([refreshAuthState(), loadWallet(), loadStatement()]);
+        } else if (manual) {
+          showToast("订单暂未确认付款，请完成支付后稍候重试");
+        }
+      } catch (e) {
+        if (manual) alert(e.message);
+      }
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("alipayCheckoutModal").classList.remove("open");
+      if (checkoutPollTimer) {
+        clearInterval(checkoutPollTimer);
+        checkoutPollTimer = null;
+      }
+    }
+
+    // ================= 超级管理员控制台 =================
+
+    async function loadAdminConsole() {
+      if (currentUser?.role !== "superadmin") return;
+      await Promise.all([
+        loadAdminOverview(),
+        loadAdminPricing(),
+        loadAdminUsers(),
+        loadAdminRecharges(),
+      ]);
+    }
+
+    async function loadAdminOverview() {
+      try {
+        const d = await api("/api/admin/overview");
+        document.getElementById("adminKpiUsers").textContent = fmtNum(d.total_users);
+        document.getElementById("adminKpiUsersSub").textContent = `启用中 ${fmtNum(d.active_users)}`;
+        document.getElementById("adminKpiBalance").textContent = fmtCost(d.total_balance_cny);
+        document.getElementById("adminKpiRecharged").textContent = fmtCost(d.total_recharged_cny);
+        document.getElementById("adminKpiSpent").textContent = fmtCost(d.total_spent_cny);
+        document.getElementById("adminKpiUsageSub").textContent = `${fmtNum(d.total_images)} 张图 · ${fmtNum(d.total_tokens)} tokens`;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadAdminPricing() {
+      try {
+        const d = await api("/api/admin/pricing");
+        const rows = d.models || [];
+        const tbody = document.getElementById("adminPricingTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = rows.map((m, idx) => `
+          <tr>
+            <td>
+              <div class="mono" style="font-size:12px;font-weight:600;">${escapeHtml(m.model_id)}</div>
+              <input type="text" id="prName_${idx}" value="${escapeHtml(m.display_name || m.model_id)}" style="margin-top:4px;font-size:11.5px;padding:4px 8px;" />
+            </td>
+            <td>
+              <select id="prType_${idx}" style="width:105px;padding:5px 7px;font-size:12px;">
+                <option value="image" ${m.model_type === "image" ? "selected" : ""}>生图</option>
+                <option value="llm" ${m.model_type === "llm" ? "selected" : ""}>文本/质检</option>
+              </select>
+            </td>
+            <td>
+              <select id="prMode_${idx}" style="width:110px;padding:5px 7px;font-size:12px;">
+                <option value="per_image" ${m.billing_mode === "per_image" ? "selected" : ""}>按张计费</option>
+                <option value="token" ${m.billing_mode === "token" ? "selected" : ""}>按 Token</option>
+                <option value="hybrid" ${m.billing_mode === "hybrid" ? "selected" : ""}>混合计费</option>
+              </select>
+            </td>
+            <td><input type="number" step="0.001" id="prImg_${idx}" value="${Number(m.price_per_image_cny || 0)}" class="inline-num-input" /></td>
+            <td><input type="number" step="0.0001" id="prIn_${idx}" value="${Number(m.price_per_1k_input_cny || 0)}" class="inline-num-input" /></td>
+            <td><input type="number" step="0.0001" id="prOut_${idx}" value="${Number(m.price_per_1k_output_cny || 0)}" class="inline-num-input" /></td>
+            <td><input type="checkbox" id="prEn_${idx}" ${m.enabled ? "checked" : ""} style="width:18px;height:18px;" /></td>
+            <td><button type="button" class="btn btn-primary btn-sm" onclick="saveModelPricing('${escapeHtml(m.model_id)}', ${idx})">保存</button></td>
+          </tr>`).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function saveModelPricing(modelId, idx) {
+      try {
+        await api(`/api/admin/pricing/${encodeURIComponent(modelId)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            display_name: document.getElementById(`prName_${idx}`).value.trim() || modelId,
+            model_type: document.getElementById(`prType_${idx}`).value,
+            billing_mode: document.getElementById(`prMode_${idx}`).value,
+            price_per_image_cny: Number(document.getElementById(`prImg_${idx}`).value || 0),
+            price_per_1k_input_cny: Number(document.getElementById(`prIn_${idx}`).value || 0),
+            price_per_1k_output_cny: Number(document.getElementById(`prOut_${idx}`).value || 0),
+            enabled: document.getElementById(`prEn_${idx}`).checked,
+          }),
+        });
+        showToast(`已更新模型 ${modelId} 计费规则`);
+        await Promise.all([loadPricing(), loadModels()]);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function createAdminModelPricing() {
+      const modelId = document.getElementById("newPricingModelId").value.trim();
+      if (!modelId) { alert("请输入模型 ID"); return; }
+      try {
+        await api(`/api/admin/pricing/${encodeURIComponent(modelId)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model_type: document.getElementById("newPricingType").value,
+            display_name: modelId,
+            billing_mode: document.getElementById("newPricingMode").value,
+            price_per_image_cny: Number(document.getElementById("newPricingImg").value || 0),
+            price_per_1k_input_cny: Number(document.getElementById("newPricingIn").value || 0),
+            price_per_1k_output_cny: Number(document.getElementById("newPricingOut").value || 0),
+            enabled: true,
+          }),
+        });
+        document.getElementById("newPricingModelId").value = "";
+        showToast("已添加/更新自定义模型计费");
+        await Promise.all([loadAdminPricing(), loadPricing(), loadModels()]);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function loadAdminUsers() {
+      try {
+        const d = await api("/api/admin/users");
+        const users = d.users || [];
+        adminUsersCache = users;
+        const uf = document.getElementById("usageUserFilter");
+        if (uf) {
+          const prev = uf.value;
+          uf.innerHTML = '<option value="">全站所有用户</option>' +
+            users.map(u => `<option value="${u.id}">${escapeHtml(u.username)} (${escapeHtml(u.display_name)})</option>`).join("");
+          uf.value = prev;
+        }
+
+        const tbody = document.getElementById("adminUsersTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = users.map(u => {
+          const roleBadge = u.role === "superadmin"
+            ? `<span class="badge-sage">超级管理员</span>`
+            : `<span class="badge-champagne">普通用户</span>`;
+          const stBadge = u.is_active
+            ? `<span class="badge-sage">正常</span>`
+            : `<span class="badge-danger">已禁用</span>`;
+          const rate = Number(u.discount_rate ?? 1.0);
+          const rateLabel = rate === 0 ? `<span class="badge-info">免单 0x</span>` : `${rate}x`;
+          const isSelf = currentUser && u.id === currentUser.id;
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:700;">${escapeHtml(u.username)} ${roleBadge}</div>
+                <div class="muted" style="font-size:11px;">${escapeHtml(u.display_name)}</div>
+              </td>
+              <td class="num-cell" style="font-weight:700;">${fmtCost(u.balance_cny)}</td>
+              <td class="num-cell">${fmtCost(u.total_recharged_cny)}</td>
+              <td class="num-cell">${fmtCost(u.total_spent_cny)}</td>
+              <td class="num-cell">${rateLabel}</td>
+              <td class="num-cell">${fmtNum(u.images_generated)} 张 / ${fmtNum(u.calls_count)} 次</td>
+              <td class="num-cell">${fmtNum(u.total_tokens)}</td>
+              <td>${stBadge}</td>
+              <td>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openAdminUserDetail(${u.id})">账单审计</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="inspectUserUsage(${u.id})">用量明细</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openEditUserModal(${u.id})">编辑/改密</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openAdjustModal(${u.id}, '${escapeHtml(u.username)}')">调账/充值</button>
+                  ${isSelf ? "" : `<button type="button" class="btn btn-danger btn-sm" onclick="toggleUserActive(${u.id}, ${u.is_active ? "false" : "true"})">${u.is_active ? "禁用" : "启用"}</button>`}
+                </div>
+              </td>
+            </tr>`;
+        }).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function openEditUserModal(userId) {
+      const u = adminUsersCache.find(x => x.id === userId);
+      if (!u) return;
+      editTargetUserId = userId;
+      document.getElementById("editUserTargetLabel").textContent = `${u.username} (${u.display_name})`;
+      document.getElementById("editUserRole").value = u.role || "user";
+      document.getElementById("editUserDiscount").value = Number(u.discount_rate ?? 1.0);
+      document.getElementById("editUserNewPwd").value = "";
+      document.getElementById("adminEditUserModal").classList.add("open");
+    }
+
+    function closeEditUserModal() {
+      document.getElementById("adminEditUserModal").classList.remove("open");
+      editTargetUserId = null;
+    }
+
+    async function submitEditUser() {
+      if (!editTargetUserId) return;
+      const role = document.getElementById("editUserRole").value;
+      const discount_rate = Number(document.getElementById("editUserDiscount").value || 1.0);
+      const newPwd = document.getElementById("editUserNewPwd").value;
+      try {
+        await api(`/api/admin/users/${editTargetUserId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role, discount_rate }),
+        });
+        if (newPwd) {
+          await api(`/api/admin/users/${editTargetUserId}/reset-password`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ new_password: newPwd }),
+          });
+        }
+        closeEditUserModal();
+        showToast("用户权限、计费倍率与密码设置已更新");
+        await Promise.all([refreshAuthState(), loadAdminConsole()]);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function openAdminUserDetail(userId) {
+      try {
+        const d = await api(`/api/admin/users/${userId}/detail`);
+        const u = d.user || {};
+        const t = (d.usage_summary || {}).totals || {};
+        document.getElementById("auditModalTitle").textContent = `用户审计：${u.username} (${u.display_name || ""})`;
+        document.getElementById("auditModalSub").textContent =
+          `计费倍率 ${u.discount_rate}x · 注册于 ${u.created_at || "-"} · 最近登录 ${u.last_login_at || "-"}`;
+        document.getElementById("auditExportCsvBtn").onclick = () => {
+          window.open(`/api/wallet/statement/export?user_id=${userId}`, "_blank");
+        };
+        document.getElementById("auditKpiGrid").innerHTML = `
+          <div class="kpi-card"><div class="kpi-label">当前余额</div><div class="kpi-value" style="font-size:20px;">${fmtCost(u.balance_cny)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">累计充值</div><div class="kpi-value" style="font-size:20px;">${fmtCost(u.total_recharged_cny)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">累计消费</div><div class="kpi-value" style="font-size:20px;">${fmtCost(u.total_spent_cny)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">用量汇总</div><div class="kpi-value" style="font-size:17px;">${fmtNum(t.images_generated)}图 / ${fmtNum(t.total_tokens)}tok</div></div>
+        `;
+        const orders = d.recharge_orders || [];
+        document.getElementById("auditOrdersBody").innerHTML = orders.length
+          ? orders.map(o => `
+              <tr>
+                <td class="num-cell muted" style="font-size:11px;">${escapeHtml((o.created_at || "").replace("T", " "))}</td>
+                <td class="mono" style="font-size:11px;">${escapeHtml(o.out_trade_no)}</td>
+                <td class="num-cell" style="font-weight:700;">¥${Number(o.amount_cny || 0).toFixed(2)}</td>
+                <td>${escapeHtml(o.channel)}</td>
+                <td>${o.status === "paid" ? '<span class="badge-sage">已到账</span>' : (o.status === "closed" ? '<span class="badge-danger">已关闭</span>' : '<span class="badge-champagne">待支付</span>')}</td>
+              </tr>`).join("")
+          : `<tr><td colspan="5" class="muted" style="text-align:center;">暂无充值订单</td></tr>`;
+
+        const txs = d.transactions || [];
+        document.getElementById("auditTxBody").innerHTML = txs.length
+          ? txs.map(tx => {
+              const amt = Number(tx.amount_cny || 0);
+              return `
+                <tr>
+                  <td class="num-cell muted" style="font-size:11px;">${escapeHtml((tx.created_at || "").replace("T", " "))}</td>
+                  <td>${escapeHtml(tx.tx_type)}</td>
+                  <td style="font-size:11.5px;">${escapeHtml(tx.description || "-")}</td>
+                  <td class="num-cell" style="color:${amt >= 0 ? "#166534" : "#B91C1C"};font-weight:700;">${amt >= 0 ? "+" : ""}${fmtCost(amt)}</td>
+                  <td class="num-cell">${fmtCost(tx.balance_after_cny)}</td>
+                </tr>`;
+            }).join("")
+          : `<tr><td colspan="5" class="muted" style="text-align:center;">暂无账单流水</td></tr>`;
+
+        document.getElementById("adminUserDetailModal").classList.add("open");
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function closeAdminUserDetailModal() {
+      document.getElementById("adminUserDetailModal").classList.remove("open");
+    }
+
+    async function adminConfirmOrder(outTradeNo) {
+      if (!confirm(`确认手动入账充值订单 ${outTradeNo} 吗？`)) return;
+      try {
+        await api(`/api/admin/recharges/${encodeURIComponent(outTradeNo)}/confirm`, { method: "POST" });
+        showToast("订单已确认入账并增加对应用户余额");
+        await Promise.all([refreshAuthState(), loadAdminConsole()]);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function adminCloseOrder(outTradeNo) {
+      if (!confirm(`确定关闭未支付订单 ${outTradeNo} 吗？`)) return;
+      try {
+        await api(`/api/admin/recharges/${encodeURIComponent(outTradeNo)}/close`, { method: "POST" });
+        showToast("已关闭该充值订单");
+        loadAdminConsole();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function adminCreateUser() {
+      const username = document.getElementById("adminNewUsername").value.trim();
+      const display_name = document.getElementById("adminNewDisplayName").value.trim();
+      const password = document.getElementById("adminNewPassword").value;
+      const initial_balance_cny = Number(document.getElementById("adminNewBalance").value || 0);
+      if (!username || !password) { alert("请填写用户名与密码"); return; }
+      try {
+        await api("/api/admin/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, display_name, password, role: "user", initial_balance_cny }),
+        });
+        document.getElementById("adminNewUsername").value = "";
+        document.getElementById("adminNewDisplayName").value = "";
+        document.getElementById("adminNewPassword").value = "";
+        showToast("新用户账号已创建");
+        loadAdminConsole();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function openAdjustModal(userId, username) {
+      adjustTargetUserId = userId;
+      document.getElementById("adjustTargetUserLabel").textContent = username;
+      document.getElementById("adjustDeltaInput").value = "50";
+      document.getElementById("adjustNoteInput").value = "";
+      document.getElementById("adminAdjustModal").classList.add("open");
+    }
+
+    function closeAdjustModal() {
+      document.getElementById("adminAdjustModal").classList.remove("open");
+      adjustTargetUserId = null;
+    }
+
+    async function submitAdjustBalance() {
+      if (!adjustTargetUserId) return;
+      const delta_cny = Number(document.getElementById("adjustDeltaInput").value || 0);
+      const note = document.getElementById("adjustNoteInput").value.trim();
+      try {
+        await api(`/api/admin/users/${adjustTargetUserId}/adjust-balance`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ delta_cny, note }),
+        });
+        closeAdjustModal();
+        showToast("用户余额调账成功");
+        await Promise.all([refreshAuthState(), loadAdminConsole()]);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function toggleUserActive(userId, nextActive) {
+      try {
+        await api(`/api/admin/users/${userId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ is_active: nextActive }),
+        });
+        showToast(nextActive ? "已启用该用户" : "已禁用该用户");
+        loadAdminConsole();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function inspectUserUsage(userId) {
+      const uf = document.getElementById("usageUserFilter");
+      if (uf) uf.value = String(userId);
+      switchTab("usage", document.getElementById("navUsageBtn"));
+      loadWallet();
+      loadStatement();
+      loadPricing();
+      loadUsage();
+    }
+
+    async function loadAdminRecharges() {
+      try {
+        const d = await api("/api/admin/recharges");
+        const orders = d.orders || [];
+        const tbody = document.getElementById("adminRechargesTableBody");
+        if (!tbody) return;
+        if (!orders.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center;padding:18px;">暂无全站充值订单记录</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = orders.map(o => {
+          let stBadge = '<span class="badge-champagne">待支付</span>';
+          if (o.status === "paid") stBadge = '<span class="badge-sage">已到账</span>';
+          else if (o.status === "closed") stBadge = '<span class="badge-danger">已关闭</span>';
+          const ops = o.status === "pending"
+            ? `<div style="display:flex;gap:4px;">
+                 <button type="button" class="btn btn-primary btn-sm" onclick="adminConfirmOrder('${escapeHtml(o.out_trade_no)}')">确认入账</button>
+                 <button type="button" class="btn btn-danger btn-sm" onclick="adminCloseOrder('${escapeHtml(o.out_trade_no)}')">关闭</button>
+               </div>`
+            : `<span class="muted">-</span>`;
+          return `
+            <tr>
+              <td class="num-cell muted" style="font-size:11.5px;">${escapeHtml((o.created_at || "").replace("T", " "))}</td>
+              <td class="mono" style="font-size:11.5px;">${escapeHtml(o.out_trade_no)}</td>
+              <td>${escapeHtml(o.username)}</td>
+              <td class="num-cell" style="font-weight:700;">¥${Number(o.amount_cny || 0).toFixed(2)}</td>
+              <td>${escapeHtml(o.channel)}</td>
+              <td>${stBadge}</td>
+              <td class="muted mono" style="font-size:11px;">${escapeHtml(o.alipay_trade_no || o.note || "-")}</td>
+              <td>${ops}</td>
+            </tr>`;
+        }).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function setDefaultModel(modelType, modelId) {
+      if (!modelId) return;
+      if (currentUser?.role !== "superadmin") {
+        const selId = modelType === "image" ? "studioImageModel" : "studioLlmModel";
+        const sel = document.getElementById(selId);
+        if (sel) sel.value = modelId;
+        showToast(`已为本次创作切换${modelType === "image" ? "生图" : "文案/质检"}模型为 ${modelId}`);
+        return;
+      }
+      try {
+        const body = modelType === "image"
+          ? { ark_image_model: modelId }
+          : { ark_llm_model: modelId };
+        await api("/api/config", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        showToast(`已将默认${modelType === "image" ? "生图" : "文案/质检"}模型切换为 ${modelId}`);
+        await Promise.all([loadModels(), loadConfig()]);
+        renderUsageModelTable((lastUsageData && lastUsageData.by_model) || []);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function clearUsage() {
+      if (!confirm("确认清空历史 Token 与生图用量统计日志吗？此操作不影响已生成的图片作品。")) return;
+      try {
+        const uf = document.getElementById("usageUserFilter")?.value || "";
+        const q = uf ? `?user_id=${encodeURIComponent(uf)}` : "";
+        await api("/api/usage" + q, { method: "DELETE" });
+        showToast("用量统计记录已清空");
+        await loadUsage();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
     async function loadScheduler() {
-      await loadGroups();
+      if (currentUser?.role !== "superadmin") return;
+      await Promise.all([loadGroups(), loadModels()]);
       const s = await api("/api/scheduler");
       document.getElementById("schedEnabled").checked = !!s.enabled;
       document.getElementById("schedGroupSelect").value = s.anchor_group || "";
       document.getElementById("schedTime").value = s.time || "09:30";
       document.getElementById("schedCount").value = s.image_count || 4;
+      if (document.getElementById("schedImageModel")) {
+        document.getElementById("schedImageModel").value = s.image_model || "";
+      }
+      if (document.getElementById("schedLlmModel")) {
+        document.getElementById("schedLlmModel").value = s.llm_model || "";
+      }
       document.getElementById("schedTheme").value = s.theme || "";
       document.getElementById("schedQa").checked = s.enable_qa !== false;
       document.getElementById("schedWechat").checked = s.publish_wechat !== false;
@@ -1792,6 +4613,8 @@
             theme: document.getElementById("schedTheme").value.trim(),
             enable_qa: document.getElementById("schedQa").checked,
             publish_wechat: document.getElementById("schedWechat").checked,
+            image_model: document.getElementById("schedImageModel")?.value || "",
+            llm_model: document.getElementById("schedLlmModel")?.value || "",
           }),
         });
         showToast("定时任务设置已保存");
@@ -1801,16 +4624,38 @@
       }
     }
 
+    async function loadStudioDefaults() {
+      const c = await api("/api/studio-defaults");
+      document.getElementById("imageCount").value = c.daily_image_count || 4;
+      document.getElementById("qaMinScore").value = c.qa_min_score || 7;
+      document.getElementById("maxRetry").value = c.max_retry_per_image ?? 2;
+      document.getElementById("addGrain").checked = c.add_subtle_grain !== false;
+    }
+
     async function loadConfig() {
+      if (currentUser?.role !== "superadmin") return;
       const c = await api("/api/config");
       document.getElementById("configStatusBadges").innerHTML =
         `<span class="${c.ark_api_key_set ? "badge-sage" : "badge-danger"}">火山方舟密钥：${c.ark_api_key_set ? "已配置" : "未配置"}</span>` +
         `<span class="${c.wechat_configured ? "badge-sage" : "badge-champagne"}">公众号草稿：${c.wechat_configured ? "已配置" : "未配置"}</span>` +
-        `<span class="${c.feishu_configured ? "badge-sage" : "badge-champagne"}">飞书通知：${c.feishu_configured ? "已配置" : "未配置"}</span>`;
+        `<span class="${c.feishu_configured ? "badge-sage" : "badge-champagne"}">飞书通知：${c.feishu_configured ? "已配置" : "未配置"}</span>` +
+        `<span class="${c.alipay_configured ? "badge-sage" : "badge-info"}">支付宝收款：${escapeHtml(c.alipay_mode || "mock_test")}</span>`;
       document.getElementById("cfgImageModel").value = c.ark_image_model || "";
       document.getElementById("cfgLlmModel").value = c.ark_llm_model || "";
+      if (document.getElementById("cfgImageModelPreset")) {
+        document.getElementById("cfgImageModelPreset").value = c.ark_image_model || "";
+      }
+      if (document.getElementById("cfgLlmModelPreset")) {
+        document.getElementById("cfgLlmModelPreset").value = c.ark_llm_model || "";
+      }
       document.getElementById("cfgWechatId").value = c.wechat_app_id || "";
       document.getElementById("cfgFeishu").value = c.feishu_webhook_url || "";
+      document.getElementById("cfgAlipayModeBadge").textContent = c.alipay_mode || "mock_test";
+      document.getElementById("cfgAlipayMode").value = c.alipay_mode || "mock_test";
+      document.getElementById("cfgAlipayAppId").value = c.alipay_app_id || "";
+      document.getElementById("cfgAlipayNotify").value = c.alipay_notify_url || "";
+      document.getElementById("cfgAlipayReturn").value = c.alipay_return_url || "";
+      document.getElementById("cfgAlipayAllowMock").checked = c.alipay_allow_mock !== false;
       document.getElementById("imageCount").value = c.daily_image_count || 4;
       document.getElementById("qaMinScore").value = c.qa_min_score || 7;
       document.getElementById("maxRetry").value = c.max_retry_per_image ?? 2;
@@ -1829,30 +4674,62 @@
             wechat_app_id: document.getElementById("cfgWechatId").value.trim(),
             wechat_app_secret: document.getElementById("cfgWechatSecret").value || null,
             feishu_webhook_url: document.getElementById("cfgFeishu").value.trim(),
+            alipay_mode: document.getElementById("cfgAlipayMode").value,
+            alipay_app_id: document.getElementById("cfgAlipayAppId").value.trim(),
+            alipay_private_key: document.getElementById("cfgAlipayPrivKey").value || null,
+            alipay_public_key: document.getElementById("cfgAlipayPubKey").value || null,
+            alipay_notify_url: document.getElementById("cfgAlipayNotify").value.trim(),
+            alipay_return_url: document.getElementById("cfgAlipayReturn").value.trim(),
+            alipay_allow_mock: document.getElementById("cfgAlipayAllowMock").checked,
           }),
         });
         document.getElementById("cfgApiKey").value = "";
         document.getElementById("cfgWechatSecret").value = "";
-        showToast(".env 配置已安全保存");
-        loadConfig();
+        document.getElementById("cfgAlipayPrivKey").value = "";
+        document.getElementById("cfgAlipayPubKey").value = "";
+        showToast(".env 与支付宝配置已安全保存");
+        await Promise.all([loadConfig(), loadModels(), loadWallet()]);
       } catch (e) {
         alert(e.message);
       }
     }
 
-    async function boot() {
-      await Promise.all([loadGroups(), loadConfig()]);
+    async function initLoggedInWorkspace() {
+      const tasks = [loadGroups(), loadStudioDefaults(), loadModels(), loadWallet(), loadStatement(), loadPricing()];
+      if (currentUser?.role === "superadmin") {
+        tasks.push(loadConfig());
+      }
+      await Promise.all(tasks);
+      updateStudioCostEstimate();
       const latest = await api("/api/tasks/latest");
       if (latest.task) {
         if (latest.task.status === "running") {
-          document.getElementById("runBtn").disabled = true;
+          if (latest.task.kind === "scene_swap") {
+            if (document.getElementById("swapRunBtn")) document.getElementById("swapRunBtn").disabled = true;
+          } else {
+            document.getElementById("runBtn").disabled = true;
+          }
           startPollingTask(latest.task.task_id);
         } else {
-          document.getElementById("logBox").textContent = (latest.task.logs || []).join("\n");
-          if (latest.task.result && (latest.task.kind === "generate" || latest.task.kind === "scheduled_daily")) {
-            renderResult(latest.task.result);
+          if (latest.task.kind === "scene_swap") {
+            if (document.getElementById("swapLogBox")) document.getElementById("swapLogBox").textContent = (latest.task.logs || []).join("\n");
+            if (latest.task.result) renderSwapResult(latest.task.result);
+          } else {
+            document.getElementById("logBox").textContent = (latest.task.logs || []).join("\n");
+            if (latest.task.result && (latest.task.kind === "generate" || latest.task.kind === "scheduled_daily")) {
+              renderResult(latest.task.result);
+            }
           }
         }
+      }
+    }
+
+    async function boot() {
+      const ok = await refreshAuthState();
+      if (!ok) return;
+      await initLoggedInWorkspace();
+      if (location.hash === "#wallet") {
+        goWalletRecharge();
       }
     }
     boot();

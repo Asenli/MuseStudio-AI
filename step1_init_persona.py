@@ -17,7 +17,7 @@ import argparse
 import json
 from datetime import datetime
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 from dotenv import load_dotenv
 
@@ -55,6 +55,9 @@ def init_group_anchors(
     group_id: str,
     seed_images: List[Path] | None = None,
     force: bool = False,
+    image_model: str = "",
+    user_id: Optional[int] = None,
+    enforce_balance: bool = False,
     log_fn=print,
 ) -> Path:
     grp = get_group(group_id)
@@ -76,7 +79,15 @@ def init_group_anchors(
 
     persona = grp.get("persona", {})
     anchor_prompts = grp.get("anchor_prompts") or build_default_anchor_prompts(persona)
-    client = ArkClient()
+    anchor_run_id = f"anchor_{grp['group_id']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    client = ArkClient(
+        image_model=image_model.strip() or None,
+        run_id=anchor_run_id,
+        anchor_group=grp["group_id"],
+        user_id=user_id,
+        enforce_balance=enforce_balance,
+    )
+    log_fn(f"🤖 生图模型: {client.image_model}")
 
     explicit_seeds = seed_images or []
     front_refs: List[Path] = []
@@ -93,7 +104,7 @@ def init_group_anchors(
     # 1. 正脸基准
     log_fn("\n[1/4] 正在生成【正脸基础锚点】01_face_front.jpg ...")
     front_prompt = anchor_prompts["01_face_front.jpg"]
-    front_bytes = client.generate_image(prompt=front_prompt, reference_images=front_refs)
+    front_bytes = client.generate_image(prompt=front_prompt, reference_images=front_refs, action="init_anchor")
     process_for_xiaolvshu(front_bytes, front_path, add_subtle_grain=True)
     log_fn(f"   ✅ 已保存: {front_path}")
 
@@ -101,7 +112,7 @@ def init_group_anchors(
     log_fn("\n[2/4] 正在生成【侧脸 A 基础锚点】02_face_left45.jpg ...")
     left_refs = [front_path] + (front_refs[:2] if front_refs else [])
     left_prompt = anchor_prompts["02_face_left45.jpg"]
-    left_bytes = client.generate_image(prompt=left_prompt, reference_images=left_refs)
+    left_bytes = client.generate_image(prompt=left_prompt, reference_images=left_refs, action="init_anchor")
     process_for_xiaolvshu(left_bytes, left_path, add_subtle_grain=True)
     log_fn(f"   ✅ 已保存: {left_path}")
 
@@ -109,7 +120,7 @@ def init_group_anchors(
     log_fn("\n[3/4] 正在生成【侧脸 B 基础锚点】03_face_right45.jpg ...")
     right_refs = [front_path, left_path] + (front_refs[:1] if front_refs else [])
     right_prompt = anchor_prompts["03_face_right45.jpg"]
-    right_bytes = client.generate_image(prompt=right_prompt, reference_images=right_refs)
+    right_bytes = client.generate_image(prompt=right_prompt, reference_images=right_refs, action="init_anchor")
     process_for_xiaolvshu(right_bytes, right_path, add_subtle_grain=True)
     log_fn(f"   ✅ 已保存: {right_path}")
 
@@ -117,7 +128,7 @@ def init_group_anchors(
     log_fn("\n[4/4] 正在生成【全身身材基础锚点】04_body_full.jpg ...")
     body_refs = [front_path, left_path, right_path]
     body_prompt = anchor_prompts["04_body_full.jpg"]
-    body_bytes = client.generate_image(prompt=body_prompt, reference_images=body_refs)
+    body_bytes = client.generate_image(prompt=body_prompt, reference_images=body_refs, action="init_anchor")
     process_for_xiaolvshu(body_bytes, body_path, add_subtle_grain=True)
     log_fn(f"   ✅ 已保存: {body_path}")
 
@@ -130,7 +141,9 @@ def init_group_anchors(
     }
     (gdir / "anchor_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    u = client.session_usage
     log_fn(f"\n🎉 锚点组 [{grp['display_name']}] 4 张基础锚点图生成完成！")
+    log_fn(f"📊 本次消耗：生图 {u['images_generated']} 张 | 参考估算 ¥{u['estimated_cost_cny']}")
     log_fn(f"📁 保存目录：{gdir}")
     return gdir
 
@@ -140,6 +153,7 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="为指定锚点组初始化正脸、双侧脸与全身身材 4 张基础锚点图")
     parser.add_argument("--group", type=str, default="", help="目标锚点组 ID（默认使用当前激活组）")
+    parser.add_argument("--image-model", type=str, default="", help="可选：临时切换生图模型 ID")
     parser.add_argument("--seed-image", type=str, default="", help="可选：单张初始参考图路径")
     parser.add_argument("--seed-images", nargs="+", default=[], help="可选：多张初始参考图路径")
     parser.add_argument("--force", action="store_true", help="强制重新生成并覆盖现有锚点基准图")
@@ -147,7 +161,7 @@ def main() -> None:
 
     gid = args.group.strip() or get_active_group_id()
     seed_refs = resolve_seed_paths(args.seed_image, args.seed_images)
-    init_group_anchors(group_id=gid, seed_images=seed_refs, force=args.force)
+    init_group_anchors(group_id=gid, seed_images=seed_refs, force=args.force, image_model=args.image_model)
 
 
 if __name__ == "__main__":

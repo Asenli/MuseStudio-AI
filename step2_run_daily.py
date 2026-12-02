@@ -26,6 +26,7 @@ from dotenv import load_dotenv
 
 from src.anchor_groups import get_active_group_id, get_group, get_group_anchor_images
 from src.ark_client import ArkClient
+from src.database import register_user_run
 from src.image_postprocess import process_for_xiaolvshu
 from src.publisher import WeChatDraftPublisher, notify_feishu
 
@@ -151,12 +152,16 @@ def run_once_detailed(
     custom_theme: str = "",
     raw_prompt: str = "",
     anchor_group: str = "",
+    image_model: str = "",
+    llm_model: str = "",
     image_count: Optional[int] = None,
     enable_qa: bool = True,
     qa_min_score: Optional[int] = None,
     max_retry: Optional[int] = None,
     add_grain: Optional[bool] = None,
     publish_wechat: bool = True,
+    user_id: Optional[int] = None,
+    enforce_balance: bool = False,
     log_fn: Optional[Callable[[str], None]] = None,
 ) -> Dict[str, Any]:
     """执行一次完整的生成+质检+归档+发布流程，返回结构化结果字典。"""
@@ -169,7 +174,6 @@ def run_once_detailed(
     anchor_prompts = group_info.get("anchor_prompts", {})
     anchor_images = get_group_anchor_images(group_id)
     history = load_json(HISTORY_PATH, [])
-    client = ArkClient()
 
     count = image_count if image_count is not None else int(os.getenv("DAILY_IMAGE_COUNT", "4"))
     count = max(1, min(8, int(count)))
@@ -180,10 +184,22 @@ def run_once_detailed(
     run_id = datetime.now().strftime("%Y-%m-%d_%H%M%S")
     out_dir = OUTPUT_ROOT / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
+    if user_id is not None:
+        register_user_run(run_id, user_id)
+
+    client = ArkClient(
+        llm_model=llm_model.strip() or None,
+        image_model=image_model.strip() or None,
+        run_id=run_id,
+        anchor_group=group_id,
+        user_id=user_id,
+        enforce_balance=enforce_balance,
+    )
 
     mode_label = "原提示词直出模式" if raw_prompt.strip() else "AI套图策划模式"
     log(f"\n================ 开始自动创作 ({run_id}) [{mode_label}] ================")
     log(f"🧬 使用锚点组: {group_info['display_name']} ({group_id})")
+    log(f"🤖 本次模型: 生图={client.image_model} | 文案/质检={client.llm_model}")
     log(f"📌 已加载该组固定锚点图 ({len(anchor_images)} 张): {[p.name for p in anchor_images]}")
 
     # 1. 策划今日穿搭与文案 / 或直出计划
@@ -304,8 +320,11 @@ def run_once_detailed(
     save_json(
         out_dir / "report.json",
         {
+            "user_id": user_id,
             "anchor_group": group_id,
             "anchor_group_name": group_info["display_name"],
+            "models": {"image_model": client.image_model, "llm_model": client.llm_model},
+            "usage": client.session_usage,
             "plan": plan,
             "qa_reports": qa_reports,
         },
@@ -317,6 +336,7 @@ def run_once_detailed(
         "anchor_group_name": group_info["display_name"],
         "title": title,
         "outfit": outfit,
+        "usage": client.session_usage,
         "images": [str(p.relative_to(BASE_DIR)).replace("\\", "/") for p in final_images],
     })
     save_json(HISTORY_PATH, history)
@@ -339,12 +359,22 @@ def run_once_detailed(
         notify_feishu(feishu_url, title, caption, outfit, out_dir, draft_id=draft_id)
         log("   ✅ 已发送飞书群审核通知。")
 
-    log(f"\n🎉 本次流程全部完成！请查看输出目录：{out_dir}")
+    u = client.session_usage
+    log(
+        f"\n📊 本次用量统计：生图 {u['images_generated']} 张 | "
+        f"总 Token {u['total_tokens']} (输入 {u['prompt_tokens']} / 输出 {u['completion_tokens']}) | "
+        f"调用 {u['calls']} 次 | 参考估算 ¥{u['estimated_cost_cny']}"
+    )
+    log(f"🎉 本次流程全部完成！请查看输出目录：{out_dir}")
 
     return {
         "run_id": run_id,
+        "user_id": user_id,
+        "balance_after_cny": client.session_usage.get("balance_after_cny"),
         "anchor_group": group_id,
         "anchor_group_name": group_info["display_name"],
+        "models": {"image_model": client.image_model, "llm_model": client.llm_model},
+        "usage": client.session_usage,
         "output_dir": str(out_dir),
         "title": title,
         "caption": caption,
@@ -372,6 +402,8 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="微信公众号固定人设小绿书每日自动生成与发布")
     parser.add_argument("--group", type=str, default="", help="指定使用的锚点组 ID（如 yujie_175_50kg 或 backup_sweet_166）")
+    parser.add_argument("--image-model", type=str, default="", help="可选：临时切换生图模型 ID")
+    parser.add_argument("--llm-model", type=str, default="", help="可选：临时切换文案/质检模型 ID")
     parser.add_argument("--theme", type=str, default="", help="可选：手动指定今天的主题或穿搭方向")
     parser.add_argument("--raw-prompt", type=str, default="", help="可选：原提示词直出模式（跳过大模型改写）")
     parser.add_argument("--count", type=int, default=0, help="可选：本次生成张数（默认读取 .env 中的 DAILY_IMAGE_COUNT）")
@@ -382,6 +414,8 @@ def main() -> None:
 
     run_kwargs = {
         "anchor_group": args.group,
+        "image_model": args.image_model,
+        "llm_model": args.llm_model,
         "custom_theme": args.theme,
         "raw_prompt": args.raw_prompt,
         "image_count": args.count if args.count > 0 else None,
